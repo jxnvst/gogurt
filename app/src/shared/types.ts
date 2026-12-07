@@ -37,6 +37,13 @@ export type MeetingCard = StoredMeetingCard & { paused?: true }
 /** What the window sees of the app: window.yogurt (the preload bridge, contextIsolation on) */
 export type YogurtApi = {
   reportRendererError(report: RendererError): void
+  /** GoGurt: the live AI follow-up bridge (interview coach). Main process streams
+   * the candidate's live words here and delivers April's question cards. */
+  gogurt: {
+    onLive(cb: (words: string) => void): () => void
+    onCard(cb: (card: { quote: string; question: string; at: string; ask?: boolean }) => void): () => void
+    queued(): Promise<Array<{ quote: string; question: string; at: string; ask?: boolean }>>
+  }
   platform: NodeJS.Platform
   /** the computer the screens are for: the real one, or in fake mode the one YOGURT_FAKE_PLATFORM pretends to be (shortcut keys follow it) */
   os: string

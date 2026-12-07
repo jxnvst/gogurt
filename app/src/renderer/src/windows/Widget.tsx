@@ -13,6 +13,7 @@ import { MicToggle, useMicFeedback } from '../components/MicToggle'
 import { micIsOff } from '../../../shared/types'
 import { RecordingPill } from '../components/RecordingPill'
 import { LiveWords } from '../components/Transcript'
+import { GoGurtQuestionPanel } from '../components/GoGurtQuestion'
 import { glide } from '../motion'
 import { afterFinal, joinWords } from '../../../shared/liveWords'
 import { ScrollFade } from '../components/ScrollFade'
@@ -136,6 +137,7 @@ function Recording({ view, time, layout }: RecordingProps) {
         {permission && <button className="workspace-button widget-settings" onClick={() => { void window.yogurt.permissions.open(permission) }}>{t('Open Settings')}</button>}
       </div>}
       {liveTranscript && <PreviewTranscript meetingId={view.meetingId} open={hover.open} />}
+      <GoGurtQuestionPanel compact />
     </div>}
   </RecordingPill>
 }

@@ -10,6 +10,19 @@ import type { AutoExportState, ChatView, ConversationSummary, ConversationView, 
 
 const api: YogurtApi = {
   reportRendererError: report => ipcRenderer.send('renderer:error', report),
+  gogurt: {
+    onLive: (cb) => {
+      const on = (_e: unknown, words: string) => cb(words)
+      ipcRenderer.on('gogurt:live', on)
+      return () => { ipcRenderer.removeListener('gogurt:live', on) }
+    },
+    onCard: (cb) => {
+      const on = (_e: unknown, card: { quote: string; question: string; at: string; ask?: boolean }) => cb(card)
+      ipcRenderer.on('gogurt:card', on)
+      return () => { ipcRenderer.removeListener('gogurt:card', on) }
+    },
+    queued: () => ipcRenderer.invoke('gogurt:queued'),
+  },
   platform: process.platform,
   os: platformOf(process.platform, process.env),
   capabilities: capabilities(platformOf(process.platform, process.env)),

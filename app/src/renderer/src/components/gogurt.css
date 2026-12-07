@@ -1,0 +1,64 @@
+/* GoGurt — the live AI follow-up panel (interview coach). Theme-light/dark via vars. */
+.gogurt-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--color-ui, rgba(127,127,127,0.08));
+  max-height: 180px;
+  overflow: hidden;
+}
+.gogurt-panel[data-compact] { max-height: 96px; }
+.gogurt-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.gogurt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(127,127,127,0.07);
+  border-left: 2px solid color-mix(in srgb, var(--accent, #5b8def) 70%, transparent);
+}
+.gogurt-card[data-ask] { border-left-color: var(--accent, #5b8def); }
+.gogurt-quote {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  color: var(--text-dim, rgba(120,120,120,0.9));
+  font-size: 11px;
+}
+.gogurt-quote p { margin: 0; line-height: 1.35; }
+.gogurt-q {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text, #11114a);
+}
+.gogurt-q p { margin: 0; line-height: 1.4; }
+.gogurt-ask-icon { flex: none; margin-top: 1px; }
+.gogurt-live {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 11.5px;
+  color: var(--text-dim, rgba(120,120,120,0.95));
+}
+.gogurt-live-dot {
+  width: 6px; height: 6px; margin-top: 4px; flex: none;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34,197,94,0.7);
+  animation: gogurt-pulse 1.6s ease-in-out infinite;
+}
+@keyframes gogurt-pulse { 50% { opacity: 0.35; } }
+.gogurt-live-label { flex: none; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; font-size: 9.5px; padding-top: 1px; }
+.gogurt-live-words { line-height: 1.35; }
