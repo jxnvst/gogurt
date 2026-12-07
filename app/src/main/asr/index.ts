@@ -17,6 +17,7 @@ import { clipStart, hearsClip } from './speedCheck'
 import { createTranscriber, type Line, type Target, type Transcribe } from './transcribe'
 import { engineFor, parakeetCovers } from './parakeet'
 import { meetingWords, respell, whisperPrompt } from '../vocab'
+import { gogurtLive, gogurtPcm, transientOf } from '../gogurt'
 import type { TranscriptPartial } from '../../shared/types'
 import { hasVoice, type Chunk } from './chunker'
 import { MicInput } from './micInput'
@@ -437,6 +438,12 @@ export function hookTranscription(p: {
         if (s.live && part.text.trim()) s.live.quietSince = Date.now()
         p.sendPartial?.(part)
         if (part.track === 'me' && s.micQuickAfterFinal !== undefined && !part.words?.length) micQuickReads(s, s.micQuickAfterFinal)
+        // ── GoGurt: stream the CANDIDATE's live words ("them") out to the relay ──
+        // The interviewer's own mic stays local (echo filter). Only enabling the
+        // candidate's track is the interview-coach contract.
+        if (part.track === 'them') {
+          gogurtLive(part.text, transientOf(part.text))
+        }
       }, holdMs: p.holdMs, extraWaitMs: p.extraWaitMs, onWarn: warnOnce,
         nameOf: (a, b) => p.store.meeting?.(id)?.source === 'audio-file' ? AUDIO_SPEAKER : options?.nameOf?.(a, b) ?? p.nameOf?.(id, a, b) ?? previousSpeaker(priorSegments,'them',a,b),
         respell: (t) => { const m = p.store.meeting?.(id); return m ? respell(t, meetingWords(m)) : t },
@@ -495,6 +502,10 @@ export function hookTranscription(p: {
     })
     c.on('pcm', (track, ms, samples) => {
       if (!current() || !samples.length || (track === 'me' && ms < (live.micFrom ?? 0))) return
+      // ── GoGurt's own reliable ear: tap the CANDIDATE's raw PCM so live follow-up
+      // questions never depend on Yogurt's main whisper-server staying up (it can
+      // fall back to post-meeting transcription, which is exactly what we avoid). ──
+      if (track === 'them') gogurtPcm(ms, samples)
       s?.pipeline?.push(track, ms, samples)
       const talking = s ? s.pipeline?.talking('me') || s.pipeline?.talking('them') : hasVoice(samples, floors[track])
       const now = Date.now()
