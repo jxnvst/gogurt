@@ -25,7 +25,12 @@
  * and the app is unchanged — recording/transcribing/summarizing all still work.
  */
 export const GOGURT_RELAY = process.env.GOGURT_RELAY || "https://control.propertynexus.pro/gogurt";
-export const GOGURT_MODE = !!process.env.GOGURT_MODE; // 1 / on / true to enable without the UI switch
+export const GOGURT_MODE = !process.env.GOGURT_OFF; // on by default; set GOGURT_OFF=1 to silence it
+import { GOGURT_KEY } from "./gogurtKey";
+export const gogurtHeaders = (): Record<string, string> => ({ "Content-Type": "application/json", "X-Gogurt-Key": GOGURT_KEY });
+/** where live words go in the app (set by gogurtBridge) */
+let liveSink: ((t: string) => void) | null = null;
+export function gogurtSetLiveSink(f: (t: string) => void): void { liveSink = f; }
 
 export interface GoGurtState {
   enabled: boolean;
@@ -53,6 +58,7 @@ function push(text: string, transient: boolean) {
     atMs: Date.now(),
   };
   buffered.push(body.text);
+  try { liveSink?.(body.text); } catch {}
   // coalesce: send no more than ~1 partial per 600ms, concatenating in between
   const now = Date.now();
   if (now - state.lastSentMs < 600) return;
@@ -61,7 +67,7 @@ function push(text: string, transient: boolean) {
   try {
     void fetch(`${GOGURT_RELAY}/live`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: gogurtHeaders(),
       body: JSON.stringify({ ...body, text: payload }),
     }).catch(() => {}); // relay down ⇒ just stay dark
   } catch {}
@@ -133,7 +139,7 @@ export async function gogurtPoll(): Promise<string | null> {
   if (!state.enabled) return null;
   if (state.pendingQuestion) { const q = state.pendingQuestion; state.pendingQuestion = null; return q; }
   try {
-    const r = await fetch(`${GOGURT_RELAY}/next`, { method: "GET" });
+    const r = await fetch(`${GOGURT_RELAY}/next`, { method: "GET", headers: gogurtHeaders() });
     if (!r.ok) return null;
     const j = await r.json();
     return j?.question || null;

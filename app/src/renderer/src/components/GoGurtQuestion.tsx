@@ -35,6 +35,7 @@ const GO = (window as any)?.yogurt?.gogurt
 export function GoGurtQuestionPanel({ compact = false }: { compact?: boolean }) {
   const [cards, setCards] = useState<GoGurtCard[]>([])
   const [live, setLive] = useState('')
+  const [conn, setConn] = useState<boolean | null>(null)
   const stick = useRef(true)
   const scroll = useRef<HTMLDivElement>(null)
 
@@ -42,15 +43,17 @@ export function GoGurtQuestionPanel({ compact = false }: { compact?: boolean }) 
     let alive = true
     if (!GO) return
     // live candidate words rolling in
+    const offStatus = GO.onStatus?.((s: { connected: boolean }) => { if (alive) setConn(s.connected) })
     const offLive = GO.onLive((w: string) => { if (alive) setLive(w) })
     // new April cards (quote + question)
     const offCard = GO.onCard((c: GoGurtCard) => { if (alive) { setCards(x => [...x, c]) } })
     void GO.queued?.().then((q: GoGurtCard[]) => { if (alive && q?.length) setCards(q) })
-    return () => { alive = false; offLive?.(); offCard?.() }
+    return () => { alive = false; offLive?.(); offCard?.(); offStatus?.() }
   }, [])
 
   return (
     <div className="gogurt-panel" data-testid="gogurt-panel" data-compact={compact || undefined} role="region" aria-label={t('AI follow-up')}>
+      <div className="gogurt-head"><span className="gogurt-brand">GoGurt</span><span className="gogurt-status" data-on={conn === true || undefined}>{conn === null ? t('connecting…') : conn ? t('connected') : t('offline')}</span></div>
       {cards.length > 0 && (
         <div ref={scroll} className="gogurt-cards" role="log" onWheel={e => { stick.current = (e.currentTarget.scrollHeight - e.currentTarget.scrollTop - e.currentTarget.clientHeight) < 24 }}>
           {cards.map((c, i) => (

@@ -62,3 +62,8 @@
 @keyframes gogurt-pulse { 50% { opacity: 0.35; } }
 .gogurt-live-label { flex: none; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; font-size: 9.5px; padding-top: 1px; }
 .gogurt-live-words { line-height: 1.35; }
+
+.gogurt-head { display: flex; justify-content: space-between; align-items: center; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+.gogurt-brand { font-weight: 700; color: var(--accent, #5b8def); }
+.gogurt-status { color: #ef4444; }
+.gogurt-status[data-on] { color: #22c55e; }
