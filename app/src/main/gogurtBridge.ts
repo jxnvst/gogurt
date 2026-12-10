@@ -4,7 +4,7 @@
  *   relay -> app : this polls /next every 1.5s and hands each card to the renderer.
  * `send` is injected (electron's webContents.send fan-out in production, a stub in tests).
  */
-import { GOGURT_RELAY, gogurtHeaders, gogurtSetLiveSink, gogurtSetEnabled, gogurtState } from './gogurt'
+import { GOGURT_RELAY, gogurtConfigured, gogurtHeaders, gogurtRelay, gogurtSetLiveSink, gogurtState } from './gogurt'
 
 export interface Card { quote: string; question: string; at: string; ask?: boolean }
 
@@ -17,8 +17,8 @@ export function startGoGurtBridge(send: (channel: string, payload: unknown) => v
   const tick = async () => {
     if (stopped) return
     try {
-      if (gogurtState().enabled) {
-        const r = await fetch(`${GOGURT_RELAY}/next`, { headers: gogurtHeaders() })
+      if (gogurtState().enabled && gogurtConfigured()) {
+        const r = await fetch(`${gogurtRelay() || GOGURT_RELAY}/next`, { headers: gogurtHeaders() })
         setConnected(r.ok)
         if (r.ok) {
           const c = (await r.json()) as Partial<Card>
@@ -26,6 +26,7 @@ export function startGoGurtBridge(send: (channel: string, payload: unknown) => v
         }
       }
     } catch { setConnected(false) }
+    if (!gogurtConfigured()) setConnected(false)
     if (!stopped) setTimeout(tick, pollMs)
   }
   void tick()

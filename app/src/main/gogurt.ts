@@ -24,10 +24,36 @@
  * fetch (Electron has it). If the relay is unreachable, GoGurt just stays dark
  * and the app is unchanged — recording/transcribing/summarizing all still work.
  */
-export const GOGURT_RELAY = process.env.GOGURT_RELAY || "https://control.propertynexus.pro/gogurt";
-export const GOGURT_MODE = !process.env.GOGURT_OFF; // on by default; set GOGURT_OFF=1 to silence it
-import { GOGURT_KEY } from "./gogurtKey";
-export const gogurtHeaders = (): Record<string, string> => ({ "Content-Type": "application/json", "X-Gogurt-Key": GOGURT_KEY });
+/** the relay address (configured per person, see relayConfig) */
+export const GOGURT_RELAY = "https://control.propertynexus.pro/gogurt"; // fallback only; relayConfig() wins
+export const GOGURT_MODE = !process.env.GOGURT_OFF && true; // on by default; set GOGURT_OFF=1 to silence it
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+/**
+ * Where the relay lives and its key are the PERSON'S OWN (a shared key in the
+ * source would let anyone post cards into it). Read, once, from:
+ *   1. env  GOGURT_RELAY / GOGURT_RELAY_KEY
+ *   2. <userData>/gogurt.json  { "relay": "https://…/gogurt", "key": "…" }
+ * No key => GoGurt stays dark and the rest of the app is unchanged.
+ */
+let cfg: { relay: string; key: string } | null | undefined;
+function relayConfig(): { relay: string; key: string } | null {
+  if (cfg !== undefined) return cfg;
+  cfg = null;
+  const key = process.env.GOGURT_RELAY_KEY || "";
+  const relay = process.env.GOGURT_RELAY || "";
+  if (key && relay) { cfg = { relay, key }; return cfg; }
+  try {
+    const { app } = require("electron") as typeof import("electron");
+    const j = JSON.parse(readFileSync(join(app.getPath("userData"), "gogurt.json"), "utf8"));
+    if (j?.key && j?.relay) cfg = { relay: String(j.relay), key: String(j.key) };
+  } catch {}
+  return cfg;
+}
+export const gogurtRelay = (): string => relayConfig()?.relay || "";
+export const gogurtConfigured = (): boolean => !!relayConfig();
+export const gogurtHeaders = (): Record<string, string> => ({ "Content-Type": "application/json", "X-Gogurt-Key": relayConfig()?.key || "" });
 /** where live words go in the app (set by gogurtBridge) */
 let liveSink: ((t: string) => void) | null = null;
 export function gogurtSetLiveSink(f: (t: string) => void): void { liveSink = f; }
@@ -51,7 +77,7 @@ function transientOfRaw(raw: string): boolean {
 const lanes: Record<string, { buf: string[]; last: number }> = { me: { buf: [], last: 0 }, them: { buf: [], last: 0 } };
 
 function push(text: string, transient: boolean, track: 'me' | 'them' = 'them') {
-  if (!state.enabled || !text.trim()) return;
+  if (!state.enabled || !text.trim() || !gogurtConfigured()) return;
   const lane = lanes[track];
   const clean = text.trim();
   lane.buf.push(clean);
@@ -62,7 +88,7 @@ function push(text: string, transient: boolean, track: 'me' | 'them' = 'them') {
   lane.last = now;
   const payload = lane.buf.splice(0).join(" ");
   try {
-    void fetch(`${GOGURT_RELAY}/live`, {
+    void fetch(`${gogurtRelay() || GOGURT_RELAY}/live`, {
       method: "POST",
       headers: gogurtHeaders(),
       body: JSON.stringify({ meetingId: state.meetingId, track, speaker: track === "me" ? "Jaison" : "Candidate", text: payload, transient, atMs: now }),
@@ -136,7 +162,7 @@ export async function gogurtPoll(): Promise<string | null> {
   if (!state.enabled) return null;
   if (state.pendingQuestion) { const q = state.pendingQuestion; state.pendingQuestion = null; return q; }
   try {
-    const r = await fetch(`${GOGURT_RELAY}/next`, { method: "GET", headers: gogurtHeaders() });
+    const r = await fetch(`${gogurtRelay() || GOGURT_RELAY}/next`, { method: "GET", headers: gogurtHeaders() });
     if (!r.ok) return null;
     const j = await r.json();
     return j?.question || null;
