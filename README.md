@@ -1,3 +1,14 @@
+## GoGurt fork
+
+This repository is a fork of [Yogurt](https://github.com/frigadehq/yogurt) (MIT, see `LICENSE`) that adds **GoGurt**: a live
+follow-up panel for interviews. While a meeting records, the other side's words are sent to a relay you run
+(`POST /live`) and the panel shows short, quoted follow-up questions it posts back; your own microphone never
+leaves your computer. One relay session per meeting, archived to your own storage when it ends.
+
+The relay address and key are **yours, not the app's**: set `GOGURT_RELAY` + `GOGURT_RELAY_KEY` in the environment, or put
+`{"relay": "https://your-relay.example/gogurt", "key": "…"}` in `gogurt.json` in the app's user-data folder. With neither
+set, the panel stays dark and everything else works exactly like Yogurt.
+
 <div align="center"><strong>English</strong><span> · </span><a href="README.fr.md">Français</a><span> · </span><a href="README.de.md">Deutsch</a><span> · </span><a href="README.es.md">Español</a><span> · </span><a href="README.pt-BR.md">Português (Brasil)</a><span> · </span><a href="README.it.md">Italiano</a><span> · </span><a href="README.ja.md">日本語</a><span> · </span><a href="README.zh-CN.md">简体中文</a><span> · </span><a href="README.ar.md">العربية</a><span> · </span><a href="README.tr.md">Türkçe</a><span> · </span><a href="README.vi.md">Tiếng Việt</a><span> · </span><a href="README.ru.md">Русский</a><span> · </span><a href="README.uk.md">Українська</a></div>
 <br />
 
