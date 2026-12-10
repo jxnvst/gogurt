@@ -48,28 +48,25 @@ function transientOfRaw(raw: string): boolean {
   return String(raw).trim().endsWith("~");
 }
 
-function push(text: string, transient: boolean) {
+const lanes: Record<string, { buf: string[]; last: number }> = { me: { buf: [], last: 0 }, them: { buf: [], last: 0 } };
+
+function push(text: string, transient: boolean, track: 'me' | 'them' = 'them') {
   if (!state.enabled || !text.trim()) return;
-  const body = {
-    meetingId: state.meetingId,
-    speaker: "them",            // the candidate, not the interviewer
-    text: text.trim(),
-    transient,
-    atMs: Date.now(),
-  };
-  buffered.push(body.text);
-  try { liveSink?.(body.text); } catch {}
-  // coalesce: send no more than ~1 partial per 600ms, concatenating in between
+  const lane = lanes[track];
+  const clean = text.trim();
+  lane.buf.push(clean);
+  if (track === 'them') { try { liveSink?.(clean); } catch {} }   // the panel shows the other side's words
+  // coalesce: no more than ~1 send per 600ms per track, concatenating in between
   const now = Date.now();
-  if (now - state.lastSentMs < 600) return;
-  state.lastSentMs = now;
-  const payload = buffered.splice(0).join(" ");
+  if (now - lane.last < 600) return;
+  lane.last = now;
+  const payload = lane.buf.splice(0).join(" ");
   try {
     void fetch(`${GOGURT_RELAY}/live`, {
       method: "POST",
       headers: gogurtHeaders(),
-      body: JSON.stringify({ ...body, text: payload }),
-    }).catch(() => {}); // relay down ⇒ just stay dark
+      body: JSON.stringify({ meetingId: state.meetingId, track, speaker: track === "me" ? "Jaison" : "Candidate", text: payload, transient, atMs: now }),
+    }).catch(() => {}); // relay down => just stay dark
   } catch {}
 }
 
@@ -77,8 +74,8 @@ function push(text: string, transient: boolean) {
  * Called by pipeline.ts on every live "them" (candidate) partial.
  * `transient` true = the chunk is still being spoken (live), false = it settled.
  */
-export function gogurtLive(text: string, transient: boolean): void {
-  push(text, transient);
+export function gogurtLive(text: string, transient: boolean, track: 'me' | 'them' = 'them'): void {
+  push(text, transient, track);
 }
 
 /** Called by pipeline.ts when a final (settled) candidate line is saved. */
