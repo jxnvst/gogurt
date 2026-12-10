@@ -99,7 +99,8 @@ export function onLanguage(l: () => void) {
 }
 
 /** The text in the current language */
-export const t = (text: string, vars?: Vars) => translate(tables, current, text, vars)
+/** GoGurt fork: every visible "Yogurt" reads "GoGurt" (install paths and file names stay Yogurt, so updates and CI keep working) */
+export const t = (text: string, vars?: Vars) => translate(tables, current, text, vars).replace(/Yogurt/g, 'GoGurt')
 /** Marks text to translate where it's shown (lists and constants); returns it unchanged */
 export const msg = (text: string) => text
 
