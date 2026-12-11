@@ -42,7 +42,7 @@ export type YogurtApi = {
   gogurt: {
     onLive(cb: (words: string) => void): () => void
     onCard(cb: (card: { quote: string; question: string; at: string; ask?: boolean }) => void): () => void
-    onStatus(cb: (s: { connected: boolean }) => void): () => void
+    onStatus(cb: (s: { connected: boolean; configured: boolean }) => void): () => void
     queued(): Promise<Array<{ quote: string; question: string; at: string; ask?: boolean }>>
   }
   platform: NodeJS.Platform

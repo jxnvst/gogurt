@@ -22,7 +22,7 @@ const api: YogurtApi = {
       return () => { ipcRenderer.removeListener('gogurt:card', on) }
     },
     onStatus: (cb) => {
-      const on = (_e: unknown, s: { connected: boolean }) => cb(s)
+      const on = (_e: unknown, s: { connected: boolean; configured: boolean }) => cb(s)
       ipcRenderer.on('gogurt:status', on)
       return () => { ipcRenderer.removeListener('gogurt:status', on) }
     },

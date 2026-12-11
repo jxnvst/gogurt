@@ -11,7 +11,8 @@ export interface Card { quote: string; question: string; at: string; ask?: boole
 export function startGoGurtBridge(send: (channel: string, payload: unknown) => void, pollMs = 1500) {
   const queue: Card[] = []
   let connected: boolean | null = null
-  const setConnected = (v: boolean) => { if (v !== connected) { connected = v; send('gogurt:status', { connected: v }) } }
+  // re-sent every tick: a window that opens later (the widget) would otherwise miss a one-time status
+  const setConnected = (v: boolean) => { connected = v; send('gogurt:status', { connected: v, configured: gogurtConfigured() }) }
   gogurtSetLiveSink(t => send('gogurt:live', t))
   let stopped = false
   const tick = async () => {
