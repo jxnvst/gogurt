@@ -1046,5 +1046,12 @@
   "Previous page": "Попередня сторінка",
   "Next page": "Наступна сторінка",
   "Clear {filter}": "Очистити {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Уточнювальне запитання ШІ",
+  "GoGurt listening…": "GoGurt слухає…",
+  "Live": "Наживо",
+  "connected": "підключено",
+  "connecting…": "підключення…",
+  "not set up: add gogurt.json": "не налаштовано: додайте gogurt.json",
+  "offline": "офлайн"
 }

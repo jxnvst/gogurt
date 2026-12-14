@@ -1046,5 +1046,12 @@
   "Previous page": "Предыдущая страница",
   "Next page": "Следующая страница",
   "Clear {filter}": "Очистить {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Уточняющий вопрос ИИ",
+  "GoGurt listening…": "GoGurt слушает…",
+  "Live": "В эфире",
+  "connected": "подключено",
+  "connecting…": "подключение…",
+  "not set up: add gogurt.json": "не настроено: добавьте gogurt.json",
+  "offline": "не в сети"
 }

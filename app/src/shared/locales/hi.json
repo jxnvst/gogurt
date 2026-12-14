@@ -993,5 +993,12 @@
   "Previous page": "पिछला पृष्ठ",
   "Next page": "अगला पृष्ठ",
   "Clear {filter}": "{filter} साफ़ करें",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "AI फ़ॉलो-अप",
+  "GoGurt listening…": "GoGurt सुन रहा है…",
+  "Live": "लाइव",
+  "connected": "कनेक्ट है",
+  "connecting…": "कनेक्ट हो रहा है…",
+  "not set up: add gogurt.json": "सेट अप नहीं है: gogurt.json जोड़ें",
+  "offline": "ऑफ़लाइन"
 }

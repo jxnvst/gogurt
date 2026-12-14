@@ -1054,5 +1054,12 @@
   "Previous page": "Poprzednia strona",
   "Next page": "Następna strona",
   "Clear {filter}": "Wyczyść {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Pytanie uzupełniające AI",
+  "GoGurt listening…": "GoGurt słucha…",
+  "Live": "Na żywo",
+  "connected": "połączono",
+  "connecting…": "łączenie…",
+  "not set up: add gogurt.json": "nie skonfigurowano: dodaj gogurt.json",
+  "offline": "offline"
 }

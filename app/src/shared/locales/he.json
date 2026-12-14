@@ -1020,5 +1020,12 @@
   "Previous page": "העמוד הקודם",
   "Next page": "העמוד הבא",
   "Clear {filter}": "ניקוי {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "שאלת המשך של AI",
+  "GoGurt listening…": "GoGurt מקשיב…",
+  "Live": "בשידור חי",
+  "connected": "מחובר",
+  "connecting…": "מתחבר…",
+  "not set up: add gogurt.json": "לא מוגדר: הוסיפו gogurt.json",
+  "offline": "לא מחובר"
 }

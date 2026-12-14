@@ -951,5 +951,12 @@
   "Previous page": "หน้าก่อนหน้า",
   "Next page": "หน้าถัดไป",
   "Clear {filter}": "ล้าง{filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "คำถามต่อเนื่องจาก AI",
+  "GoGurt listening…": "GoGurt กำลังฟัง…",
+  "Live": "สด",
+  "connected": "เชื่อมต่อแล้ว",
+  "connecting…": "กำลังเชื่อมต่อ…",
+  "not set up: add gogurt.json": "ยังไม่ได้ตั้งค่า: เพิ่ม gogurt.json",
+  "offline": "ออฟไลน์"
 }

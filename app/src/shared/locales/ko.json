@@ -951,5 +951,12 @@
   "Previous page": "이전 페이지",
   "Next page": "다음 페이지",
   "Clear {filter}": "{filter} 지우기",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "AI 후속 질문",
+  "GoGurt listening…": "GoGurt가 듣고 있습니다…",
+  "Live": "실시간",
+  "connected": "연결됨",
+  "connecting…": "연결 중…",
+  "not set up: add gogurt.json": "설정되지 않음: gogurt.json을 추가하세요",
+  "offline": "오프라인"
 }

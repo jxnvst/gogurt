@@ -999,5 +999,12 @@
   "Previous page": "Nakaraang pahina",
   "Next page": "Susunod na pahina",
   "Clear {filter}": "I-clear ang {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "AI follow-up na tanong",
+  "GoGurt listening…": "Nakikinig ang GoGurt…",
+  "Live": "Live",
+  "connected": "nakakonekta",
+  "connecting…": "kumokonekta…",
+  "not set up: add gogurt.json": "hindi naka-set up: magdagdag ng gogurt.json",
+  "offline": "offline"
 }

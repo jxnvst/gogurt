@@ -1008,5 +1008,12 @@
   "Previous page": "Föregående sida",
   "Next page": "Nästa sida",
   "Clear {filter}": "Rensa {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "AI-uppföljning",
+  "GoGurt listening…": "GoGurt lyssnar…",
+  "Live": "Live",
+  "connected": "ansluten",
+  "connecting…": "ansluter…",
+  "not set up: add gogurt.json": "inte konfigurerad: lägg till gogurt.json",
+  "offline": "offline"
 }

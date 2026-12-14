@@ -1063,5 +1063,12 @@
   "Previous page": "الصفحة السابقة",
   "Next page": "الصفحة التالية",
   "Clear {filter}": "مسح {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "متابعة بالذكاء الاصطناعي",
+  "GoGurt listening…": "GoGurt يستمع…",
+  "Live": "مباشر",
+  "connected": "متصل",
+  "connecting…": "جارٍ الاتصال…",
+  "not set up: add gogurt.json": "غير مُعد: أضف gogurt.json",
+  "offline": "غير متصل"
 }

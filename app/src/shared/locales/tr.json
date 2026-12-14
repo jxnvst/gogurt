@@ -984,5 +984,12 @@
   "Previous page": "Önceki sayfa",
   "Next page": "Sonraki sayfa",
   "Clear {filter}": "{filter} temizle",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Yapay zekâ takip sorusu",
+  "GoGurt listening…": "GoGurt dinliyor…",
+  "Live": "Canlı",
+  "connected": "bağlı",
+  "connecting…": "bağlanıyor…",
+  "not set up: add gogurt.json": "ayarlanmadı: gogurt.json ekleyin",
+  "offline": "çevrimdışı"
 }

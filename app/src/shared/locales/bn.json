@@ -984,5 +984,12 @@
   "Previous page": "আগের পৃষ্ঠা",
   "Next page": "পরের পৃষ্ঠা",
   "Clear {filter}": "{filter} মুছুন",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "AI ফলো-আপ",
+  "GoGurt listening…": "GoGurt শুনছে…",
+  "Live": "লাইভ",
+  "connected": "সংযুক্ত",
+  "connecting…": "সংযোগ হচ্ছে…",
+  "not set up: add gogurt.json": "সেট আপ করা হয়নি: gogurt.json যোগ করুন",
+  "offline": "অফলাইন"
 }

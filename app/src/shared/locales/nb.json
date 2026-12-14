@@ -1008,5 +1008,12 @@
   "Previous page": "Forrige side",
   "Next page": "Neste side",
   "Clear {filter}": "Fjern {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "AI-oppfølging",
+  "GoGurt listening…": "GoGurt lytter…",
+  "Live": "Direkte",
+  "connected": "tilkoblet",
+  "connecting…": "kobler til…",
+  "not set up: add gogurt.json": "ikke konfigurert: legg til gogurt.json",
+  "offline": "frakoblet"
 }

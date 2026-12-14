@@ -469,5 +469,12 @@
   "Previous page": "Previous page",
   "Next page": "Next page",
   "Clear {filter}": "Clear {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "AI follow-up",
+  "GoGurt listening…": "GoGurt listening…",
+  "Live": "Live",
+  "connected": "connected",
+  "connecting…": "connecting…",
+  "not set up: add gogurt.json": "not set up: add gogurt.json",
+  "offline": "offline"
 }

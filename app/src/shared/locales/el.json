@@ -1011,5 +1011,12 @@
   "Previous page": "Προηγούμενη σελίδα",
   "Next page": "Επόμενη σελίδα",
   "Clear {filter}": "Εκκαθάριση {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Συμπληρωματική ερώτηση AI",
+  "GoGurt listening…": "Το GoGurt ακούει…",
+  "Live": "Ζωντανά",
+  "connected": "συνδέθηκε",
+  "connecting…": "σύνδεση…",
+  "not set up: add gogurt.json": "δεν έχει ρυθμιστεί: προσθέστε το gogurt.json",
+  "offline": "εκτός σύνδεσης"
 }

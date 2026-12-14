@@ -951,5 +951,12 @@
   "Previous page": "Halaman sebelumnya",
   "Next page": "Halaman berikutnya",
   "Clear {filter}": "Hapus {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Tindak lanjut AI",
+  "GoGurt listening…": "GoGurt mendengarkan…",
+  "Live": "Langsung",
+  "connected": "terhubung",
+  "connecting…": "menghubungkan…",
+  "not set up: add gogurt.json": "belum disiapkan: tambahkan gogurt.json",
+  "offline": "offline"
 }

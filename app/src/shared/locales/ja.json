@@ -951,5 +951,12 @@
   "Previous page": "前のページ",
   "Next page": "次のページ",
   "Clear {filter}": "{filter}をクリア",
-  "{label}: {value}": "{label}：{value}"
+  "{label}: {value}": "{label}：{value}",
+  "AI follow-up": "AI フォローアップ",
+  "GoGurt listening…": "GoGurt が聞いています…",
+  "Live": "ライブ",
+  "connected": "接続済み",
+  "connecting…": "接続中…",
+  "not set up: add gogurt.json": "未設定：gogurt.json を追加してください",
+  "offline": "オフライン"
 }

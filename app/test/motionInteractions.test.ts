@@ -497,7 +497,7 @@ it.each([
   expect(options.at(-1).props.disabled).toBe(os === 'darwin' && !showInMenuBar)
   const hint = renderToStaticMarkup(find(tree, select.props['aria-describedby']))
   expect(hint).toContain(os === 'darwin' && !showInMenuBar
-    ? 'Show Yogurt in the menu bar to turn this off.' : 'Appears while you record with Yogurt in the background.')
+    ? 'Show GoGurt in the menu bar to turn this off.' : 'Appears while you record with GoGurt in the background.')
   expect(hint.includes('The Notch option uses your MacBook’s built-in screen.')).toBe(os === 'darwin' && (notchAvailable || recordingIndicator === 'notch'))
 })
 

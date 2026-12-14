@@ -1049,5 +1049,12 @@
   "Previous page": "Předchozí stránka",
   "Next page": "Další stránka",
   "Clear {filter}": "Vymazat {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Doplňující otázky AI",
+  "GoGurt listening…": "GoGurt poslouchá…",
+  "Live": "Živě",
+  "connected": "připojeno",
+  "connecting…": "připojování…",
+  "not set up: add gogurt.json": "nenastaveno: přidejte gogurt.json",
+  "offline": "offline"
 }

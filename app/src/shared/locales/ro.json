@@ -1027,5 +1027,12 @@
   "Previous page": "Pagina anterioară",
   "Next page": "Pagina următoare",
   "Clear {filter}": "Șterge {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Întrebare de follow-up AI",
+  "GoGurt listening…": "GoGurt ascultă…",
+  "Live": "Live",
+  "connected": "conectat",
+  "connecting…": "se conectează…",
+  "not set up: add gogurt.json": "neconfigurat: adăugați gogurt.json",
+  "offline": "offline"
 }

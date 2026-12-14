@@ -951,5 +951,12 @@
   "Previous page": "上一頁",
   "Next page": "下一頁",
   "Clear {filter}": "清除{filter}",
-  "{label}: {value}": "{label}：{value}"
+  "{label}: {value}": "{label}：{value}",
+  "AI follow-up": "AI 追問",
+  "GoGurt listening…": "GoGurt 正在聆聽…",
+  "Live": "即時",
+  "connected": "已連線",
+  "connecting…": "正在連線…",
+  "not set up: add gogurt.json": "未設定：請新增 gogurt.json",
+  "offline": "離線"
 }

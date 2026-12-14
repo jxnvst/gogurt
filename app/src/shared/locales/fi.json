@@ -1014,5 +1014,12 @@
   "Previous page": "Edellinen sivu",
   "Next page": "Seuraava sivu",
   "Clear {filter}": "Tyhjennä {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Tekoälyn jatkokysymys",
+  "GoGurt listening…": "GoGurt kuuntelee…",
+  "Live": "Live",
+  "connected": "yhdistetty",
+  "connecting…": "yhdistetään…",
+  "not set up: add gogurt.json": "ei määritetty: lisää gogurt.json",
+  "offline": "offline-tilassa"
 }

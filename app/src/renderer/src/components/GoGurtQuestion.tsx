@@ -30,7 +30,8 @@ export interface GoGurtCard {
   ask?: boolean
 }
 
-const GO = (window as any)?.yogurt?.gogurt
+// read lazily: tests import the widget without a window (node), and the bridge is only there in Electron
+const bridge = () => (typeof window === 'undefined' ? undefined : (window as any).yogurt?.gogurt)
 
 export function GoGurtQuestionPanel({ compact = false }: { compact?: boolean }) {
   const [cards, setCards] = useState<GoGurtCard[]>([])
@@ -42,6 +43,7 @@ export function GoGurtQuestionPanel({ compact = false }: { compact?: boolean }) 
 
   useEffect(() => {
     let alive = true
+    const GO = bridge()
     if (!GO) return
     // live candidate words rolling in
     const offStatus = GO.onStatus?.((s: { connected: boolean; configured: boolean }) => { if (alive) { setConn(s.connected); setCfg(s.configured) } })

@@ -1008,5 +1008,12 @@
   "Previous page": "Vorige pagina",
   "Next page": "Volgende pagina",
   "Clear {filter}": "{filter} wissen",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "AI-vervolgvraag",
+  "GoGurt listening…": "GoGurt luistert…",
+  "Live": "Live",
+  "connected": "verbonden",
+  "connecting…": "verbinden…",
+  "not set up: add gogurt.json": "niet ingesteld: voeg gogurt.json toe",
+  "offline": "offline"
 }

@@ -951,5 +951,12 @@
   "Previous page": "Trang trước",
   "Next page": "Trang sau",
   "Clear {filter}": "Xóa {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "Câu hỏi tiếp theo từ AI",
+  "GoGurt listening…": "GoGurt đang nghe…",
+  "Live": "Trực tiếp",
+  "connected": "đã kết nối",
+  "connecting…": "đang kết nối…",
+  "not set up: add gogurt.json": "chưa thiết lập: thêm gogurt.json",
+  "offline": "ngoại tuyến"
 }

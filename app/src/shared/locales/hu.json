@@ -984,5 +984,12 @@
   "Previous page": "Előző oldal",
   "Next page": "Következő oldal",
   "Clear {filter}": "{filter} törlése",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "AI follow-up": "MI-s visszakérdezés",
+  "GoGurt listening…": "A GoGurt figyel…",
+  "Live": "Élő",
+  "connected": "csatlakozva",
+  "connecting…": "csatlakozás…",
+  "not set up: add gogurt.json": "nincs beállítva: adja hozzá a gogurt.json fájlt",
+  "offline": "offline"
 }
