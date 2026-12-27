@@ -8,13 +8,13 @@ export function useSearchRecents(folder?: string) {
     let seq = 0
     const load = () => {
       const mine = ++seq
-      void window.yogurt.search.query('', folder).then(list => {
+      void window.gogurt.search.query('', folder).then(list => {
         if (mine === seq) setRecent({ folder, list })
       }, () => { if (mine === seq) setRecent(undefined) })
     }
     load()
-    const offMeetings = window.yogurt.meetings.onChange(load)
-    const offFolders = window.yogurt.folders.onChange(load)
+    const offMeetings = window.gogurt.meetings.onChange(load)
+    const offFolders = window.gogurt.folders.onChange(load)
     return () => { seq++; offMeetings(); offFolders() }
   }, [folder])
   return recent?.folder === folder ? recent?.list : undefined

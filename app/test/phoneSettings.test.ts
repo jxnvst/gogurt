@@ -7,7 +7,7 @@ import type { CompanionStatus } from '../src/shared/companion'
 
 vi.mock('react', async original => ({ ...await original<typeof import('react')>(), useState: vi.fn() }))
 const NOW = Date.UTC(2026, 10, 20, 12)
-beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(NOW); vi.stubGlobal('window', { yogurt: { phone: true } }) })
+beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(NOW); vi.stubGlobal('window', { gogurt: { phone: true } }) })
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); setLanguage('en') })
 
 const idle: CompanionStatus = { paired: null, pairing: null, pairingClosed: null, error: null, connected: false, syncing: false }
@@ -83,15 +83,15 @@ it('paired: the phone, Connected or when it was last seen, and Unpair with an in
   expect(await render({ ...idle, paired: { name: 'Test iPhone', lastSeen: NOW }, error: 'listen' })).toContain('data-testid="phone-notice"')
 })
 
-const MAC_NETWORK = 'Yogurt needs Local Network access'
-const NETWORK_HELP = 'Allow Yogurt in Local Network settings. If it isn’t listed, restart Yogurt.'
+const MAC_NETWORK = 'GoGurt needs Local Network access'
+const NETWORK_HELP = 'Allow GoGurt in Local Network settings. If it isn’t listed, restart GoGurt.'
 const NETWORK_BUTTON = 'Open Privacy & Security settings'
-const PC_NETWORK = "Your iPhone can't see this computer. Allow Yogurt through your firewall on private networks."
+const PC_NETWORK = "Your iPhone can't see this computer. Allow GoGurt through your firewall on private networks."
 // the strings above are translation keys; t() shows the product as GoGurt (this fork)
-const shown = (key: string) => key.replaceAll('Yogurt', 'GoGurt')
+const shown = (key: string) => key.replaceAll('GoGurt', 'GoGurt')
 
 it('an advert the network refused says how to let the iPhone see this computer, while pairing and once paired', async () => {
-  vi.stubGlobal('window', { yogurt: { phone: true, platform: 'darwin' } })
+  vi.stubGlobal('window', { gogurt: { phone: true, platform: 'darwin' } })
   try {
     const pairing = await render({ ...idle, error: 'network', pairing: { code: '482913', expiresAt: NOW + 102_000, attemptsLeft: 5 } })
     expect(pairing).toContain(shown(MAC_NETWORK))
@@ -107,17 +107,17 @@ it('an advert the network refused says how to let the iPhone see this computer, 
     expect(paired).toContain(shown(MAC_NETWORK))
     expect(paired).not.toContain(WIFI)
     for (const platform of ['win32', 'linux']) {
-      vi.stubGlobal('window', { yogurt: { phone: true, platform } })
+      vi.stubGlobal('window', { gogurt: { phone: true, platform } })
       const other = await render({ ...idle, error: 'network', paired: { name: 'Test iPhone', lastSeen: NOW } })
       expect(other).toContain(shown(PC_NETWORK))
       expect(other).not.toContain(shown(MAC_NETWORK))
       expect(other).not.toContain(NETWORK_BUTTON)
     }
-  } finally { vi.stubGlobal('window', { yogurt: { phone: true } }) }
+  } finally { vi.stubGlobal('window', { gogurt: { phone: true } }) }
 })
 
 it('keeps the callout while the network error persists, and removes it when the error clears', async () => {
-  vi.stubGlobal('window', { yogurt: { phone: true, platform: 'darwin' } })
+  vi.stubGlobal('window', { gogurt: { phone: true, platform: 'darwin' } })
   for (const pairingClosed of [null, 'expired', 'tooMany'] as const) {
     const status = { ...idle, pairingClosed, error: 'network' as const }
     const html = await render(status)
@@ -136,7 +136,7 @@ it('shows nothing when the companion is not running', async () => {
 it('translates the Phone section in every interface language', () => {
   for (const { id } of LOCALES) {
     setLanguage(id)
-    for (const key of ['Already have Yogurt on your iPhone?', 'Pair a phone', 'Open Yogurt on your iPhone and type this code', WIFI, 'Unpair your iPhone? It keeps its copy until you pair again.', MAC_NETWORK, NETWORK_HELP, NETWORK_BUTTON, PC_NETWORK]) {
+    for (const key of ['Already have GoGurt on your iPhone?', 'Pair a phone', 'Open GoGurt on your iPhone and type this code', WIFI, 'Unpair your iPhone? It keeps its copy until you pair again.', MAC_NETWORK, NETWORK_HELP, NETWORK_BUTTON, PC_NETWORK]) {
       expect(t(key).trim()).not.toBe('')
       if (id !== 'en') expect(t(key)).not.toBe(key)
     }

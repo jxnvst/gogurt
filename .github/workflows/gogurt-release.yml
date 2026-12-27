@@ -1,6 +1,6 @@
 # GoGurt updates: Actions -> GoGurt release -> Run workflow (version = the one in app/package.json at that commit).
 # Builds Windows (unsigned unless Azure signing variables exist) as a RELEASE build, so the app looks for updates, and
-# publishes a GitHub release with Yogurt-windows-x64.exe + latest.yml + the blockmap. Installed copies fetch latest.yml
+# publishes a GitHub release with GoGurt-windows-x64.exe + latest.yml + the blockmap. Installed copies fetch latest.yml
 # from jxnvst/gogurt releases and update themselves (differential download via the blockmap): no new installer to run.
 name: GoGurt release
 
@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: yogurt-preview-Windows
+          name: gogurt-preview-Windows
           path: dist
       - name: Release
         env:
@@ -59,7 +59,7 @@ jobs:
         run: |
           set -e
           find dist -type f | sort
-          f=$(find dist -name 'Yogurt-windows-*.exe' | head -1); y=$(find dist -name latest.yml | head -1); b=$(find dist -name '*.blockmap' | head -1)
+          f=$(find dist -name 'GoGurt-windows-*.exe' | head -1); y=$(find dist -name latest.yml | head -1); b=$(find dist -name '*.blockmap' | head -1)
           [ -n "$f" ] && [ -n "$y" ] && [ -n "$b" ] || { echo "::error::missing installer, latest.yml or blockmap"; exit 1; }
-          grep -q "Yogurt-windows-x64.exe" "$y" || { echo "::error::latest.yml must name Yogurt-windows-x64.exe"; exit 1; }
+          grep -q "GoGurt-windows-x64.exe" "$y" || { echo "::error::latest.yml must name GoGurt-windows-x64.exe"; exit 1; }
           gh release create "v$VERSION" "$f" "$y" "$b" --repo "$REPO" --target "$SHA" --title "GoGurt $VERSION" --notes "GoGurt $VERSION (Windows). Installed copies update themselves." --latest

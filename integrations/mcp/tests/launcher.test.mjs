@@ -16,7 +16,7 @@ function launch(env, messages, args = []) {
   return new Promise((resolve, reject) => {
     const child = spawn(
       process.execPath,
-      [here("../bin/yogurt-mcp.mjs"), ...args],
+      [here("../bin/gogurt-mcp.mjs"), ...args],
       { env: { ...process.env, ...env }, stdio: ["pipe", "pipe", "inherit"] },
     );
     let out = "";
@@ -40,53 +40,53 @@ function launch(env, messages, args = []) {
   });
 }
 const rpc = (id, method, params) => ({ jsonrpc: "2.0", id, method, params });
-const nowhere = { YOGURT_MCP_HELPER: here("no-such-helper") };
+const nowhere = { GOGURT_MCP_HELPER: here("no-such-helper") };
 
-test("a Mac: Yogurt in Applications, then the person's own Applications", () => {
+test("a Mac: GoGurt in Applications, then the person's own Applications", () => {
   assert.deepEqual(helperPlaces("darwin", {}, "/Users/sam"), [
-    "/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp",
-    "/Users/sam/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp",
+    "/Applications/GoGurt.app/Contents/Resources/bin/gogurt-mcp",
+    "/Users/sam/Applications/GoGurt.app/Contents/Resources/bin/gogurt-mcp",
   ]);
 });
 
-test("Windows: where Yogurt last said it is installed, then the usual folder", () => {
+test("Windows: where GoGurt last said it is installed, then the usual folder", () => {
   const env = {
     APPDATA: "C:\\Users\\sam\\AppData\\Roaming",
     LOCALAPPDATA: "C:\\Users\\sam\\AppData\\Local",
   };
   const read = (file) =>
-    file === "C:\\Users\\sam\\AppData\\Roaming\\Yogurt\\mcp-launch"
-      ? "D:\\Apps\\Yogurt\\Yogurt.exe\n"
+    file === "C:\\Users\\sam\\AppData\\Roaming\\GoGurt\\mcp-launch"
+      ? "D:\\Apps\\GoGurt\\GoGurt.exe\n"
       : undefined;
   assert.deepEqual(helperPlaces("win32", env, "C:\\Users\\sam", read), [
-    "D:\\Apps\\Yogurt\\resources\\bin\\yogurt-mcp.exe",
-    "C:\\Users\\sam\\AppData\\Local\\Programs\\Yogurt\\resources\\bin\\yogurt-mcp.exe",
+    "D:\\Apps\\GoGurt\\resources\\bin\\gogurt-mcp.exe",
+    "C:\\Users\\sam\\AppData\\Local\\Programs\\GoGurt\\resources\\bin\\gogurt-mcp.exe",
   ]);
   assert.deepEqual(helperPlaces("win32", env, "C:\\Users\\sam", () => undefined), [
-    "C:\\Users\\sam\\AppData\\Local\\Programs\\Yogurt\\resources\\bin\\yogurt-mcp.exe",
+    "C:\\Users\\sam\\AppData\\Local\\Programs\\GoGurt\\resources\\bin\\gogurt-mcp.exe",
   ]);
 });
 
 test("Linux: the copy the AppImage leaves in the profile folder", () => {
   assert.deepEqual(helperPlaces("linux", {}, "/home/sam"), [
-    "/home/sam/.config/Yogurt/bin/yogurt-mcp",
+    "/home/sam/.config/GoGurt/bin/gogurt-mcp",
   ]);
   assert.deepEqual(
     helperPlaces("linux", { XDG_CONFIG_HOME: "/data/config" }, "/home/sam"),
-    ["/data/config/Yogurt/bin/yogurt-mcp"],
+    ["/data/config/GoGurt/bin/gogurt-mcp"],
   );
 });
 
-test("the profile folder follows YOGURT_USER_DATA, like the helper", () => {
-  const env = { YOGURT_USER_DATA: "/tmp/profile" };
+test("the profile folder follows GOGURT_USER_DATA, like the helper", () => {
+  const env = { GOGURT_USER_DATA: "/tmp/profile" };
   assert.equal(profileFolder("darwin", env, "/Users/sam"), "/tmp/profile");
   assert.deepEqual(helperPlaces("linux", env, "/home/sam"), [
-    "/tmp/profile/bin/yogurt-mcp",
+    "/tmp/profile/bin/gogurt-mcp",
   ]);
 });
 
-test("the first place with a program wins, and YOGURT_MCP_HELPER replaces them all", () => {
-  const second = "/Users/sam/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp";
+test("the first place with a program wins, and GOGURT_MCP_HELPER replaces them all", () => {
+  const second = "/Users/sam/Applications/GoGurt.app/Contents/Resources/bin/gogurt-mcp";
   const find = (env, there) =>
     findHelper({
       platform: "darwin",
@@ -96,13 +96,13 @@ test("the first place with a program wins, and YOGURT_MCP_HELPER replaces them a
     });
   assert.equal(find({}, [second]), second);
   assert.equal(find({}, []), undefined);
-  assert.equal(find({ YOGURT_MCP_HELPER: "/opt/helper" }, ["/opt/helper", second]), "/opt/helper");
-  assert.equal(find({ YOGURT_MCP_HELPER: "/opt/helper" }, [second]), undefined);
+  assert.equal(find({ GOGURT_MCP_HELPER: "/opt/helper" }, ["/opt/helper", second]), "/opt/helper");
+  assert.equal(find({ GOGURT_MCP_HELPER: "/opt/helper" }, [second]), undefined);
 });
 
-test("with Yogurt installed, the helper gets the arguments, the messages and the last word", async () => {
+test("with GoGurt installed, the helper gets the arguments, the messages and the last word", async () => {
   const { code, replies } = await launch(
-    { YOGURT_MCP_HELPER: process.execPath },
+    { GOGURT_MCP_HELPER: process.execPath },
     [
       rpc(1, "initialize", {}),
       rpc(2, "tools/call", { name: "search" }),
@@ -117,7 +117,7 @@ test("with Yogurt installed, the helper gets the arguments, the messages and the
   assert.equal(code, 7);
 });
 
-test("without Yogurt it still answers as Yogurt's server, with the app's own tool list", async () => {
+test("without GoGurt it still answers as GoGurt's server, with the app's own tool list", async () => {
   const { code, replies } = await launch(nowhere, [
     rpc(1, "initialize", { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "test", version: "1" } }),
     { jsonrpc: "2.0", method: "notifications/initialized" },
@@ -128,22 +128,22 @@ test("without Yogurt it still answers as Yogurt's server, with the app's own too
   ]);
   const { version } = JSON.parse(readFileSync(here("../package.json"), "utf8"));
   assert.deepEqual(replies, [
-    { jsonrpc: "2.0", id: 1, result: { protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "yogurt", title: "Yogurt", version }, instructions: copy.instructions } },
+    { jsonrpc: "2.0", id: 1, result: { protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "gogurt", title: "GoGurt", version }, instructions: copy.instructions } },
     { jsonrpc: "2.0", id: 2, result: { tools: copy.tools } },
     { jsonrpc: "2.0", id: 3, result: {} },
-    { jsonrpc: "2.0", id: 4, error: { code: -32601, message: "Yogurt doesn't do resources/list" } },
+    { jsonrpc: "2.0", id: 4, error: { code: -32601, message: "GoGurt doesn't do resources/list" } },
     { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Not JSON" } },
   ]);
   assert.equal(code, 0);
 });
 
-test("without Yogurt every tool says to install it, with the link", async () => {
+test("without GoGurt every tool says to install it, with the link", async () => {
   const { replies } = await launch(nowhere, [
     rpc(1, "tools/call", { name: "search", arguments: { query: "budget" } }),
   ]);
   const [{ result }] = replies;
   assert.equal(result.isError, true);
-  assert.match(result.content[0].text, /YOGURT_MCP_HELPER is set to .*no-such-helper/);
+  assert.match(result.content[0].text, /GOGURT_MCP_HELPER is set to .*no-such-helper/);
   const plain = answers()(rpc(2, "tools/call", { name: "ask" })).result;
   assert.equal(plain.isError, true);
   assert.match(plain.content[0].text, /isn't installed/);
@@ -157,15 +157,15 @@ test("a version the app doesn't speak gets its newest", () => {
 
 test("a helper that can't be started leaves a working server that says so", { skip: process.platform === "win32" }, async () => {
   // marked as a program, but nothing the computer can run
-  const dir = mkdtempSync(join(tmpdir(), "yogurt-mcp-test-"));
-  const broken = join(dir, "yogurt-mcp");
+  const dir = mkdtempSync(join(tmpdir(), "gogurt-mcp-test-"));
+  const broken = join(dir, "gogurt-mcp");
   writeFileSync(broken, "\u0000not a program", { mode: 0o755 });
   try {
-    const { replies } = await launch({ YOGURT_MCP_HELPER: broken }, [
+    const { replies } = await launch({ GOGURT_MCP_HELPER: broken }, [
       rpc(1, "initialize", {}),
       rpc(2, "tools/call", { name: "search" }),
     ]);
-    assert.equal(replies[0].result.serverInfo.name, "yogurt");
+    assert.equal(replies[0].result.serverInfo.name, "gogurt");
     assert.match(replies[1].result.content[0].text, /couldn't be started/);
   } finally {
     rmSync(dir, { recursive: true, force: true });

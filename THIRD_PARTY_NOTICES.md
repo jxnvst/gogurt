@@ -1,5 +1,7 @@
 # Third-party notices
 
+GoGurt is a fork of Yogurt; the notices below are Yogurt's and apply to GoGurt unchanged.
+
 Yogurt is MIT licensed (see [LICENSE](LICENSE)). It includes or uses third-party software under its own licences.
 
 - Licence texts for bundled and statically linked code are in [app/resources/licenses](app/resources/licenses). Installers ship them in a `licenses` folder.

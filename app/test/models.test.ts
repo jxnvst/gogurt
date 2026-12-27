@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import type { Catalog, Hardware } from '@yogurt/picker'
+import type { Catalog, Hardware } from '@gogurt/picker'
 import catalogJson from '../../catalog/catalog.json'
 import { createModelStorage, modelFiles, modelsInUse, type ModelActivity } from '../src/main/models'
 import { SetupController, type Installed } from '../src/main/setup'
@@ -12,7 +12,7 @@ import { FakeEngine } from '../src/main/notes/fake'
 
 const catalog = catalogJson as Catalog
 const roots: string[] = []
-const temp = () => { const p = mkdtempSync(join(tmpdir(), 'yogurt-models-')); roots.push(p); return p }
+const temp = () => { const p = mkdtempSync(join(tmpdir(), 'gogurt-models-')); roots.push(p); return p }
 afterEach(() => { roots.splice(0).forEach(p => rmSync(p, { recursive: true, force: true })) })
 function rig() {
   const dir = temp()
@@ -151,7 +151,7 @@ it('explains the English and after-meeting language models on a slower computer'
   const installed = { asr: base, asrMulti: small, smallerAsr: [base] }
   expect(purposeOf(base, installed)).toBe('Transcribes English.')
   expect(purposeOf(small, installed)).toBe('Transcribes other languages after the meeting.')
-  expect(purposeOf(turbo, installed)).toBe('A transcription model Yogurt isn’t using.')
+  expect(purposeOf(turbo, installed)).toBe('A transcription model GoGurt isn’t using.')
 })
 it('describes Whisper alone accurately, including deferred transcription and disabled Parakeet', () => {
   expect(purposeOf(turbo)).toBe('Transcribes your meetings.')
@@ -189,7 +189,7 @@ it('uses the approved summary copy and keeps a single search model and the one v
 })
 
 it('lists the voice model of Tell speakers apart by its name, in use while that is switched on and removable once it is off', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-models-voices-'))
+  const dir = mkdtempSync(join(tmpdir(), 'gogurt-models-voices-'))
   try {
     const voices = catalog.voices!
     const file = join(dir, 'voices', 'nemo_en_titanet_large.onnx')

@@ -6,9 +6,9 @@ import type { WidgetLayout } from '../shared/widgetMorph'
 import { contextBridge, ipcRenderer } from 'electron'
 import { capabilities, platformOf } from '../shared/platform'
 import { phoneCompanionOn, type CompanionStatus } from '../shared/companion'
-import type { AutoExportState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, PromptView, SetupState, UpdateStatus, WidgetView, YogurtApi } from '../shared/types'
+import type { AutoExportState, ChatView, ConversationSummary, ConversationView, NoteView, PromptAction, PromptView, SetupState, UpdateStatus, WidgetView, GoGurtApi } from '../shared/types'
 
-const api: YogurtApi = {
+const api: GoGurtApi = {
   reportRendererError: report => ipcRenderer.send('renderer:error', report),
   gogurt: {
     onLive: (cb) => {
@@ -31,7 +31,7 @@ const api: YogurtApi = {
   platform: process.platform,
   os: platformOf(process.platform, process.env),
   capabilities: capabilities(platformOf(process.platform, process.env)),
-  fake: process.env.YOGURT_FAKE === '1',
+  fake: process.env.GOGURT_FAKE === '1',
   phone: phoneCompanionOn(process.env),
   models: {
     list: () => ipcRenderer.invoke('models:list'),
@@ -407,4 +407,4 @@ const api: YogurtApi = {
     },
   },
 }
-contextBridge.exposeInMainWorld('yogurt', api)
+contextBridge.exposeInMainWorld('gogurt', api)

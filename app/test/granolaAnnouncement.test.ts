@@ -16,7 +16,7 @@ async function offer(show: boolean) {
   vi.mocked(useRef).mockReturnValue(cleared)
   vi.mocked(useState).mockImplementation(() => [visible, (value: unknown) => { visible = value as boolean } ] as never)
   const api = { granola: { offer: vi.fn(async () => show), dismiss: vi.fn(async () => {}), onChange: vi.fn((_refresh: () => void) => () => {}) }, meetings: { onChange: vi.fn((_refresh: () => void) => () => {}) }, nav: { go: vi.fn() } }
-  vi.stubGlobal('window', { yogurt: api })
+  vi.stubGlobal('window', { gogurt: api })
   expect(Announcements({})).toBeNull()
   const cleanup = vi.mocked(useEffect).mock.calls.at(-1)![0]()
   await Promise.resolve()
@@ -35,11 +35,11 @@ it('renders only the eligible real Granola card, with its translated import labe
     const { cards } = await offer(true)
     expect(cards.map(card => card.id)).toEqual(['granola'])
     const table = JSON.parse(readFileSync(new URL(`../src/shared/locales/${id}.json`, import.meta.url), 'utf8'))
-    for (const key of ['Use Granola?', 'Connect Granola to bring your meetings into Yogurt.', 'Import now']) expect(table[key]).toBeTruthy()
+    for (const key of ['Use Granola?', 'Connect Granola to bring your meetings into GoGurt.', 'Import now']) expect(table[key]).toBeTruthy()
     expect(table['Granola notes']).toBeUndefined()
     expect(table['Import from Granola']).toBeUndefined()
     expect(cards[0].title).toBe(table['Use Granola?'])
-    expect(cards[0].body).toBe(table['Connect Granola to bring your meetings into Yogurt.'].replaceAll('Yogurt', 'GoGurt'))
+    expect(cards[0].body).toBe(table['Connect Granola to bring your meetings into GoGurt.'].replaceAll('GoGurt', 'GoGurt'))
     expect(cards[0].action).toBe(table['Import now'])
     const html = renderToStaticMarkup(createElement(AnnouncementCard, { item:cards[0], dismiss:cards[0].dismiss }))
     expect(html).toContain(t('Import now'))
@@ -80,6 +80,6 @@ it('has no fixture layer or fictional announcement copy in shipped source', () =
   const source = fileURLToPath(new URL('../src/', import.meta.url))
   function files(dir: string): string[] { return readdirSync(dir, { withFileTypes:true }).flatMap(file => file.isDirectory() ? files(join(dir,file.name)) : [join(dir,file.name)]) }
   for (const file of files(source).filter(file => /\.(tsx?|json|css)$/.test(file))) {
-    expect(readFileSync(file,'utf8'), file).not.toMatch(/mockAnnouncements|MockAnnouncements|announcementPreview|YOGURT_MOCK_ANNOUNCEMENTS|This is a temporary announcement\.|Related notes|Weekly recap/)
+    expect(readFileSync(file,'utf8'), file).not.toMatch(/mockAnnouncements|MockAnnouncements|announcementPreview|GOGURT_MOCK_ANNOUNCEMENTS|This is a temporary announcement\.|Related notes|Weekly recap/)
   }
 })

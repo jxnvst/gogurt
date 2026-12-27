@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { callYogurt, type Call } from "./mcp";
-import { refusal, states, YogurtError } from "./errors";
+import { callGoGurt, type Call } from "./mcp";
+import { refusal, states, GoGurtError } from "./errors";
 
 const timestamp = z
   .string()
@@ -62,26 +62,26 @@ function parse<T>(schema: z.ZodType<T>, text: string): T {
   try {
     return schema.parse(JSON.parse(text));
   } catch {
-    throw new YogurtError(states.invalid);
+    throw new GoGurtError(states.invalid);
   }
 }
 function input(value: string, max: number): string {
   const trimmed = value.trim();
   if (!trimmed || trimmed.length > max)
-    throw new YogurtError(`You can enter between 1 and ${max} characters.`);
+    throw new GoGurtError(`You can enter between 1 and ${max} characters.`);
   return trimmed;
 }
 function limit(value = 100): number {
   if (!Number.isInteger(value) || value < 1 || value > 100)
-    throw new YogurtError("You can request between 1 and 100 meetings.");
+    throw new GoGurtError("You can request between 1 and 100 meetings.");
   return value;
 }
 
-export function meetingsApi(call: Call = callYogurt) {
+export function meetingsApi(call: Call = callGoGurt) {
   return {
     async recent(before?: string, count = 100, signal?: AbortSignal) {
       if (before && !timestamp.safeParse(before).success)
-        throw new YogurtError(
+        throw new GoGurtError(
           "You can use an ISO date to request older meetings.",
         );
       const rows = parse(
@@ -126,7 +126,7 @@ export function meetingsApi(call: Call = callYogurt) {
     },
     async upcoming(signal?: AbortSignal) {
       const text = await call("upcoming_meetings", {}, signal);
-      if (/Yogurt (can't read the calendar|has no calendar)/.test(text))
+      if (/GoGurt (can't read the calendar|has no calendar)/.test(text))
         throw refusal(text);
       return parse(z.array(event), text).sort(
         (a, b) => Date.parse(a.start) - Date.parse(b.start),
@@ -145,7 +145,7 @@ export function meetingsApi(call: Call = callYogurt) {
       );
       if (action === "start") parse(meeting, text);
       return {
-        start: "Yogurt is recording.",
+        start: "GoGurt is recording.",
         stop: "Recording has stopped.",
         pause: "Recording is paused.",
         resume: "Recording has resumed.",
@@ -172,5 +172,5 @@ export function meetingMarkdown(value: Meeting): string {
   return `# ${markdownText(value.title || "Untitled meeting")}\n\n${dateLabel(value.start)}\n\n${value.attendees.map((person) => markdownText(person.name || person.email || "")).join(", ") || "No attendees were listed."}\n\n${body}`;
 }
 export function answerMarkdown(value: Answer): string {
-  return `${value.answer || "Yogurt found no answer in your meetings."}${value.note ? "\n\nThe answer stopped before it was complete." : ""}\n\n## Meetings used\n\n${value.sources.length ? value.sources.map((source) => `### [${source.n}] ${markdownText(source.title)}\n\n${dateLabel(source.start)}${source.at ? ` · ${markdownText(source.at)}` : ""}${source.excerpt ? `\n\n${markdownText(source.excerpt)}` : ""}`).join("\n\n") : "No meetings were cited."}`;
+  return `${value.answer || "GoGurt found no answer in your meetings."}${value.note ? "\n\nThe answer stopped before it was complete." : ""}\n\n## Meetings used\n\n${value.sources.length ? value.sources.map((source) => `### [${source.n}] ${markdownText(source.title)}\n\n${dateLabel(source.start)}${source.at ? ` · ${markdownText(source.at)}` : ""}${source.excerpt ? `\n\n${markdownText(source.excerpt)}` : ""}`).join("\n\n") : "No meetings were cited."}`;
 }

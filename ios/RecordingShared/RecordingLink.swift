@@ -1,7 +1,7 @@
 import Foundation
 
 enum RecordingLink {
-    static let scheme = "yogurt"
+    static let scheme = "gogurt"
 
     static func url(_ recordingID: String) -> URL {
         URL(string: "\(scheme)://recording/\(recordingID)")!

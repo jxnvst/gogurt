@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url)
 const { uuidCommands, buildUuid, rewriteUuids, checkUuids, checkApp } = require('../scripts/mac-uuid.cjs')
 const afterPack = require('../scripts/after-pack.cjs')
 
-const id = 'so.yogurt.app'
+const id = 'so.gogurt.app'
 const stock = Buffer.from('4c4c447a55553144a1216e56c3462d63', 'hex')
 const arm64 = 0x0100000c, x64 = 0x01000007
 
@@ -60,7 +60,7 @@ it.each(['thin arm64', 'fat', 'fat64'])('rewrites only LC_UUID bytes in a %s fix
   expect(original).toEqual(before)
   expect(rewriteUuids(original, id)).toEqual(rewritten)
   expect(rewriteUuids(rewritten, id)).toEqual(rewritten)
-  expect(rewriteUuids(original, 'so.yogurt.test')).not.toEqual(rewritten)
+  expect(rewriteUuids(original, 'so.gogurt.test')).not.toEqual(rewritten)
   for (const { offset } of commands) {
     expect(rewritten[offset + 6] >>> 4).toBe(5)
     expect(rewritten[offset + 8] & 0xc0).toBe(0x80)
@@ -70,10 +70,10 @@ it.each(['thin arm64', 'fat', 'fat64'])('rewrites only LC_UUID bytes in a %s fix
 })
 
 it('uses an independently calculated UUID v5 for the app and architecture', () => {
-  // Python uuid.uuid5(uuid.NAMESPACE_DNS, '["so.yogurt.app",16777228,0]')
+  // Python uuid.uuid5(uuid.NAMESPACE_DNS, '["so.gogurt.app",16777228,0]')
   expect(buildUuid(id, arm64, 0)).not.toEqual(buildUuid(id, x64, 0))
   expect(buildUuid(id, arm64, 0)).not.toEqual(buildUuid(id, arm64, 1))
-  expect(buildUuid(id, arm64, 0).toString('hex')).toBe('0d85195c34515340a0bf891a38e63e06')
+  expect(buildUuid(id, arm64, 0).toString('hex')).toBe('197ee8addee157248182aac1a006a776')
 })
 
 it('rejects stock, framework, wrong-app and duplicated architecture UUIDs', () => {
@@ -81,7 +81,7 @@ it('rejects stock, framework, wrong-app and duplicated architecture UUIDs', () =
   const own = rewriteUuids(thin(), id)
   const uuid = own.subarray(56, 72).toString('hex')
   expect(() => checkUuids(own, id, new Set([uuid]))).toThrow(/stock/)
-  expect(() => checkUuids(own, 'so.yogurt.test', new Set())).toThrow(/does not match/)
+  expect(() => checkUuids(own, 'so.gogurt.test', new Set())).toThrow(/does not match/)
   const repeated = fat()
   repeated.writeUInt32BE(arm64, 8)
   repeated.writeUInt32LE(arm64, 256 + 4)
@@ -110,7 +110,7 @@ it.each([
 })
 
 const dirs: string[] = []
-function temp() { const dir = mkdtempSync(join(tmpdir(), 'yogurt-uuid-')); dirs.push(dir); return dir }
+function temp() { const dir = mkdtempSync(join(tmpdir(), 'gogurt-uuid-')); dirs.push(dir); return dir }
 afterEach(() => { for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true }) })
 
 it.skipIf(process.platform !== 'darwin')('checks and rewrites a bundle without the optional Electron download', () => {
@@ -160,11 +160,11 @@ it.skipIf(process.platform !== 'darwin')('keeps the same UUID across app version
 })
 
 it('keeps the Linux launcher hook, and on Windows adds the notes engine\'s runtime', async () => {
-  const dir = temp(), packager = { executableName: 'yogurt', addElectronFuses: undefined }
-  writeFileSync(join(dir, 'yogurt'), 'original binary')
+  const dir = temp(), packager = { executableName: 'gogurt', addElectronFuses: undefined }
+  writeFileSync(join(dir, 'gogurt'), 'original binary')
   await afterPack({ electronPlatformName: 'linux', appOutDir: dir, packager })
-  expect(readFileSync(join(dir, 'yogurt-bin'), 'utf8')).toBe('original binary')
-  expect(readFileSync(join(dir, 'yogurt'), 'utf8')).toContain('--ozone-platform=x11')
+  expect(readFileSync(join(dir, 'gogurt-bin'), 'utf8')).toBe('original binary')
+  expect(readFileSync(join(dir, 'gogurt'), 'utf8')).toContain('--ozone-platform=x11')
   expect(typeof packager.addElectronFuses).toBe('function')
   // an app without the engine in it is not shipped quietly (windowsRuntime.test.ts has the rest)
   await expect(afterPack({ electronPlatformName: 'win32', appOutDir: temp() })).rejects.toThrow(/notes engine/)
@@ -172,5 +172,5 @@ it('keeps the Linux launcher hook, and on Windows adds the notes engine\'s runti
 
 it('checks packaged UUIDs in both local and CI release paths', () => {
   expect(readFileSync(join(__dirname, '../scripts/release-mac.sh'), 'utf8')).toContain('node scripts/mac-uuid.cjs "$APP"')
-  expect(readFileSync(join(__dirname, '../../.github/workflows/release.yml'), 'utf8')).toContain('node app/scripts/mac-uuid.cjs app/dist/mac-arm64/Yogurt.app')
+  expect(readFileSync(join(__dirname, '../../.github/workflows/release.yml'), 'utf8')).toContain('node app/scripts/mac-uuid.cjs app/dist/mac-arm64/GoGurt.app')
 })

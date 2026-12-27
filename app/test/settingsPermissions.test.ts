@@ -57,7 +57,7 @@ it.each([
   ['win32', 'In the tooltip of the GoGurt icon in the notification area.'],
   ['linux', 'In the tooltip of the GoGurt icon in the tray.'],
 ])('shows the next meeting switch and its location only when the icon is visible on %s', (os, description) => {
-  vi.stubGlobal('window', { yogurt: { os } })
+  vi.stubGlobal('window', { gogurt: { os } })
   for (const visible of [false, true]) for (const on of [false, true]) {
     const html = renderToStaticMarkup(createElement(NextMeetingSetting, { visible, on, onChange() {} }))
     if (!visible) expect(html).toBe('')

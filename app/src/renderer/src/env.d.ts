@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
-import type { YogurtApi } from '../../shared/types'
+import type { GoGurtApi } from '../../shared/types'
 
 declare global {
-  interface Window { yogurt: YogurtApi }
+  interface Window { gogurt: GoGurtApi }
 }

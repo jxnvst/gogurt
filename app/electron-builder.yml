@@ -1,8 +1,8 @@
-appId: so.yogurt.app
-productName: Yogurt
+appId: so.gogurt.app
+productName: GoGurt
 copyright: Copyright © 2026 Frigade
 # GitHub Releases: every v* tag builds Mac, Windows and Linux (.github/workflows/release.yml).
-# Fixed file names, so releases/latest/download/Yogurt-mac-arm64.dmg (and the Windows and Linux ones) point at the newest.
+# Fixed file names, so releases/latest/download/GoGurt-mac-arm64.dmg (and the Windows and Linux ones) point at the newest.
 # Installed copies update from the same release (latest-mac.yml, latest.yml, latest-linux.yml; src/main/updates.ts).
 # The website links the .dmg and, on Windows and Linux, the -setup copies release.yml adds; latest*.yml keep these names.
 publish:
@@ -11,7 +11,7 @@ publish:
   repo: gogurt
   releaseType: release
 extraMetadata:
-  name: yogurt
+  name: gogurt
 directories:
   # dist/ only: with another output folder electron-builder packs the whole project
   output: dist
@@ -41,7 +41,7 @@ extraResources:
     to: Credits.html
 # Electron's switches a shipped app doesn't need, off so nobody can run it as plain Node or attach a debugger to it;
 # the app loads only from its own app.asar, checked against the hash in Info.plist.
-# Local debugging can enable the inspector with YOGURT_FUSES=0 in scripts/release-mac.sh.
+# Local debugging can enable the inspector with GOGURT_FUSES=0 in scripts/release-mac.sh.
 electronFuses:
   runAsNode: false
   enableNodeOptionsEnvironmentVariable: false
@@ -68,11 +68,11 @@ mac:
     - "!**/node_modules/node-llama-cpp/bins/{linux,win,mac-x64}*/**"
     # and only the Apple Silicon build of sherpa-onnx (telling speakers apart)
     - "!**/node_modules/sherpa-onnx-{linux,win,darwin-x64}*/**"
-  artifactName: Yogurt-mac-${arch}.${ext}
+  artifactName: GoGurt-mac-${arch}.${ext}
   target:
     - target: dmg
       arch: [arm64]
-    # what an installed Yogurt downloads to update itself (src/main/updates.ts)
+    # what an installed GoGurt downloads to update itself (src/main/updates.ts)
     - target: zip
       arch: [arm64]
   icon: build/icon.icns
@@ -87,19 +87,19 @@ mac:
   extendInfo:
     # a Dock app, with its menu bar icon too
     LSUIElement: false
-    NSMicrophoneUsageDescription: Yogurt records your voice in meetings so it can write the transcript and your notes. Nothing leaves your Mac.
-    NSAudioCaptureUsageDescription: Yogurt records the sound of your calls so it can write down what others say. Nothing leaves your Mac.
-    NSCalendarsFullAccessUsageDescription: Yogurt reads your calendar to name your notes after the meeting and to know who is in it. Nothing leaves your Mac.
-    NSCalendarsUsageDescription: Yogurt reads your calendar to name your notes after the meeting and to know who is in it. Nothing leaves your Mac.
-    NSAppleEventsUsageDescription: Yogurt checks the browser tab's name to tell when you're in a call, and pauses your music while it records.
+    NSMicrophoneUsageDescription: GoGurt records your voice in meetings so it can write the transcript and your notes. Nothing leaves your Mac.
+    NSAudioCaptureUsageDescription: GoGurt records the sound of your calls so it can write down what others say. Nothing leaves your Mac.
+    NSCalendarsFullAccessUsageDescription: GoGurt reads your calendar to name your notes after the meeting and to know who is in it. Nothing leaves your Mac.
+    NSCalendarsUsageDescription: GoGurt reads your calendar to name your notes after the meeting and to know who is in it. Nothing leaves your Mac.
+    NSAppleEventsUsageDescription: GoGurt checks the browser tab's name to tell when you're in a call, and pauses your music while it records.
     # macOS 15 and later ask before an app can be found on the local network (Bonjour), which the iPhone app needs
-    NSLocalNetworkUsageDescription: Yogurt lets your iPhone find this computer on your Wi-Fi so your notes can sync. Nothing goes through the internet.
+    NSLocalNetworkUsageDescription: GoGurt lets your iPhone find this computer on your Wi-Fi so your notes can sync. Nothing goes through the internet.
     NSBonjourServices:
-      - _yogurt._tcp
-    # Electron's own defaults ("This app needs access to..."): Yogurt never asks for these, so plain words instead
-    NSCameraUsageDescription: Yogurt doesn't use the camera.
-    NSBluetoothAlwaysUsageDescription: Yogurt doesn't use Bluetooth.
-    NSBluetoothPeripheralUsageDescription: Yogurt doesn't use Bluetooth.
+      - _gogurt._tcp
+    # Electron's own defaults ("This app needs access to..."): GoGurt never asks for these, so plain words instead
+    NSCameraUsageDescription: GoGurt doesn't use the camera.
+    NSBluetoothAlwaysUsageDescription: GoGurt doesn't use Bluetooth.
+    NSBluetoothPeripheralUsageDescription: GoGurt doesn't use Bluetooth.
   # signs with the Developer ID certificate in the keychain (or CSC_LINK on CI); notarized by scripts/release-mac.sh or CI
 # Windows and Linux: built by .github/workflows/preview.yml (by hand, or for a release from release.yml); a release's
 # Windows build is signed with Azure Artifact Signing when the repository's Azure settings are present.
@@ -117,7 +117,7 @@ win:
     - { from: resources/dict, to: dict }
     # the tray's colour icons (tray.ts; @2x next to them), a Mac uses its template tray.png
     - { from: resources, to: ., filter: ["tray-color*.png", "tray-recording*.png"] }
-  artifactName: Yogurt-windows-${arch}.${ext}
+  artifactName: GoGurt-windows-${arch}.${ext}
   # a release signs the DLLs and native modules too, not just the programs: with Windows Code Integrity on, an unsigned
   # whisper.dll or ggml.dll is blocked from loading and speech setup fails (#99)
   signExts: [".dll", ".node"]
@@ -126,7 +126,7 @@ win:
       arch: [x64]
   icon: build/icon.png
 nsis:
-  # an installer with pages (not one click): where Yogurt goes, then where its AI models go (build/installer.nsh), for a
+  # an installer with pages (not one click): where GoGurt goes, then where its AI models go (build/installer.nsh), for a
   # small C: drive. Still per user, no admin prompt; updates install silently as before. The include also carries on
   # when an update's old uninstaller fails (#126)
   oneClick: false
@@ -145,24 +145,24 @@ linux:
     - "!**/node_modules/node-llama-cpp/bins/{mac,win,linux-arm,linux-riscv}*/**"
     - "!**/node_modules/sherpa-onnx-{darwin,win,linux-arm64}*/**"
   # the default comes from the package name, which isn't a good file name
-  executableName: yogurt
+  executableName: gogurt
   # added to the extra resources above (unlike files, these merge): the word list for lowercase respelling (scripts/native.mjs; a Mac has its own)
   extraResources:
     - { from: resources/dict, to: dict }
     # the tray's colour icons (tray.ts; @2x next to them), a Mac uses its template tray.png
     - { from: resources, to: ., filter: ["tray-color*.png", "tray-recording*.png"] }
-  artifactName: Yogurt-linux-${arch}.${ext}
+  artifactName: GoGurt-linux-${arch}.${ext}
   target:
     - target: AppImage
       arch: [x64]
   # Electron's app_id/WM_CLASS is desktopName minus .desktop: the installed file must use the same name, and
-  # StartupWMClass follows it. Without this the .desktop says StartupWMClass=Yogurt but the window is "yogurt".
+  # StartupWMClass follows it. Without this the .desktop says StartupWMClass=GoGurt but the window is "gogurt".
   syncDesktopName: true
   # one PNG per hicolor size: KDE's icon lookup ignores 1024x1024, which hicolor's index.theme doesn't declare
   icon: build/icons
   category: Office
 dmg:
-  title: Yogurt
+  title: GoGurt
   # build/background.png (+ @2x), from build/dmg-background.svg
   background: build/background.png
   iconSize: 128

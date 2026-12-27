@@ -41,7 +41,7 @@ function useDragOrClick(onClick: () => void, hover: ReturnType<typeof useWidgetM
   const s = useRef<WidgetPress | null>(null)
   const cancel = () => {
     if (!s.current) return
-    window.yogurt.widget.endDrag()
+    window.gogurt.widget.endDrag()
     hover.release(s.current.moved)
     s.current = null
   }
@@ -49,7 +49,7 @@ function useDragOrClick(onClick: () => void, hover: ReturnType<typeof useWidgetM
     const release = () => hover.release(false)
     window.addEventListener('pointerup', release)
     window.addEventListener('pointercancel', release)
-    return () => { window.removeEventListener('pointerup', release); window.removeEventListener('pointercancel', release); window.yogurt.widget.endDrag(); window.yogurt.widget.pressed(false) }
+    return () => { window.removeEventListener('pointerup', release); window.removeEventListener('pointercancel', release); window.gogurt.widget.endDrag(); window.gogurt.widget.pressed(false) }
   }, [])
   return {
     onPointerDown: (e: React.PointerEvent) => {
@@ -67,7 +67,7 @@ function useDragOrClick(onClick: () => void, hover: ReturnType<typeof useWidgetM
       hover.pointer(e.clientX, e.clientY)
       if (!d || e.pointerId !== d.pointerId) return
       const delta = widgetDragDelta(d, e.screenX, e.screenY)
-      if (delta) window.yogurt.widget.drag(delta.dx, delta.dy)
+      if (delta) window.gogurt.widget.drag(delta.dx, delta.dy)
     },
     onPointerUp: (e: React.PointerEvent) => {
       const d = s.current
@@ -92,8 +92,8 @@ function useWidgetView() {
   useEffect(() => {
     document.documentElement.classList.add('widget')
     let current = true, updated = false
-    const off = window.yogurt.widget.onState(v => { updated = true; setView(v) })
-    void window.yogurt.widget.state().then(v => { if (current && !updated) setView(v) })
+    const off = window.gogurt.widget.onState(v => { updated = true; setView(v) })
+    void window.gogurt.widget.state().then(v => { if (current && !updated) setView(v) })
     return () => { current = false; off() }
   }, [])
   return view
@@ -121,20 +121,20 @@ function Recording({ view, time, layout }: RecordingProps) {
   const permission = widgetSettings(note)
   const micOnly = !liveTranscript && !note && !showFeedback && !feedback.delayed
   const hover = useWidgetMorph(card, layout, (!!note && !note.passed) || showFeedback, time, muted, micOnly)
-  const press = useDragOrClick(() => window.yogurt.widget.open(), hover)
+  const press = useDragOrClick(() => window.gogurt.widget.open(), hover)
   return <RecordingPill ref={card} time={time} expanded={hover.open} muted={muted} data-testid="widget" data-kind="recording" role={hover.open ? 'group' : 'button'} tabIndex={0}
     className="widget-morph" data-mic-only={micOnly || undefined} {...press}
     onFocus={e => { if (e.target.matches(':focus-visible')) hover.focus(true) }}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) hover.focus(false) }}
     onMouseMove={e => hover.pointer(e.clientX, e.clientY)}
     onMouseLeave={() => hover.pointer(-1, -1)}
-    aria-label={[t('Recording {title}', { title: view.title }), muted && t('Mic off in Yogurt')].filter(Boolean).join('. ')} title={view.note?.text ?? t('Recording {title}', { title: view.title })}>
+    aria-label={[t('Recording {title}', { title: view.title }), muted && t('Mic off in GoGurt')].filter(Boolean).join('. ')} title={view.note?.text ?? t('Recording {title}', { title: view.title })}>
     <div className="widget-mic-control" inert={!hover.open}><MicToggle pill id={view.meetingId} state={view.micState} /></div>
     {!micOnly && <div data-testid="widget-preview" className="widget-preview" role="region" aria-label={liveTranscript ? t('Transcript') : t('Recording')} inert={!hover.open} aria-hidden={!hover.open}>
       {feedback.message}
       {note && <div className="widget-preview-warning" role="status">
         <p data-testid="widget-note" data-tone={note.tone}><TriangleAlert data-testid="widget-warning" size={14} aria-hidden="true" />{note.text}</p>
-        {permission && <button className="workspace-button widget-settings" onClick={() => { void window.yogurt.permissions.open(permission) }}>{t('Open Settings')}</button>}
+        {permission && <button className="workspace-button widget-settings" onClick={() => { void window.gogurt.permissions.open(permission) }}>{t('Open Settings')}</button>}
       </div>}
       {liveTranscript && <PreviewTranscript meetingId={view.meetingId} open={hover.open} />}
       <GoGurtQuestionPanel compact />
@@ -166,7 +166,7 @@ export function RecordingNotch({ view, time, layout }: RecordingProps) {
     onFocus={e => { if (e.target.matches(':focus-visible')) hover.focus(true) }}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) hover.focus(false) }}>
     <div ref={card} className="notch-shape" aria-hidden="true" />
-    <button type="button" className="notch-open" aria-label={t('Open {title}', { title: view.title })} onClick={() => window.yogurt.widget.open()} />
+    <button type="button" className="notch-open" aria-label={t('Open {title}', { title: view.title })} onClick={() => window.gogurt.widget.open()} />
     <div className="notch-ears" dir="ltr">
       <span className="notch-mark" aria-hidden="true"><Logo size={20} className="text-white" /></span>
       <div className="notch-mic" inert={!hover.open} aria-hidden={!hover.open}>
@@ -186,7 +186,7 @@ export function RecordingNotch({ view, time, layout }: RecordingProps) {
       <span>{time}</span>
     </div>
     {live && <div className="notch-panel" inert={!hover.open} aria-hidden={!hover.open} onClick={e => {
-      if (!(e.target as HTMLElement).closest('button')) window.yogurt.widget.open()
+      if (!(e.target as HTMLElement).closest('button')) window.gogurt.widget.open()
     }}>
       {showStatus && <p className="notch-status" dir="auto" title={detail}>{detail}</p>}
       <div data-testid="widget-preview" className="widget-preview" dir="ltr" role="region" aria-label={t('Transcript')} inert={!hover.open} aria-hidden={!hover.open}>
@@ -213,7 +213,7 @@ function PreviewTranscript({ meetingId, open, notch = false, onHeight }: { meeti
   useEffect(() => {
     let alive = true
     // A hover shows recent context, read as a tail; the full transcript stays in the meeting.
-    const refresh = () => { void window.yogurt.transcript.get(meetingId, { hidden: true, last: RECENT_LINES }).then((recent) => {
+    const refresh = () => { void window.gogurt.transcript.get(meetingId, { hidden: true, last: RECENT_LINES }).then((recent) => {
       if (!alive) return
       setLines(current => {
         const merged = new Map(current.map(s => [`${s.track}:${s.startMs}`, s]))
@@ -222,7 +222,7 @@ function PreviewTranscript({ meetingId, open, notch = false, onHeight }: { meeti
       })
       setLoaded(true); setFailed(false)
     }, () => { if (alive) { setLoaded(true); setFailed(true) } }) }
-    const offSegment = window.yogurt.transcript.onSegment((s) => {
+    const offSegment = window.gogurt.transcript.onSegment((s) => {
       if (s.meetingId !== meetingId) return
       setLines(current => recentOnly([...current.filter(l => l.track !== s.track || l.startMs !== s.startMs), s].filter(l => !l.hidden).sort((a, b) => a.startMs - b.startMs)))
       setParts(current => {
@@ -234,11 +234,11 @@ function PreviewTranscript({ meetingId, open, notch = false, onHeight }: { meeti
         return next
       })
     })
-    const offPartial = window.yogurt.transcript.onPartial(p => {
+    const offPartial = window.gogurt.transcript.onPartial(p => {
       if (p.meetingId !== meetingId) return
       setParts(current => { const next = { ...current }; if (p.text) next[p.track] = p; else delete next[p.track]; return next })
     })
-    const offNames = window.yogurt.transcript.onSpeakers(id => { if (id === meetingId) refresh() })
+    const offNames = window.gogurt.transcript.onSpeakers(id => { if (id === meetingId) refresh() })
     refresh()
     return () => { alive = false; offSegment(); offPartial(); offNames() }
   }, [meetingId])
@@ -292,7 +292,7 @@ function PreviewTranscript({ meetingId, open, notch = false, onHeight }: { meeti
       setBehind(!stick.current)
     }}>
       <div ref={content}>
-      {!loaded ? <Loading layout="transcript" testId="widget-preview-loading" /> : !grouped.length && <p className="widget-preview-empty">{failed ? t("Couldn't load the transcript. Open Yogurt to try again.") : t('Listening for speech…')}</p>}
+      {!loaded ? <Loading layout="transcript" testId="widget-preview-loading" /> : !grouped.length && <p className="widget-preview-empty">{failed ? t("Couldn't load the transcript. Open GoGurt to try again.") : t('Listening for speech…')}</p>}
       {grouped.map((turn, i) => {
         if (notch && i < grouped.length - 2) return null
         const first = turn[0], me = isMine(first)

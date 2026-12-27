@@ -1,27 +1,27 @@
 #!/bin/sh
-# Signed (+ notarized) Mac installer to share: app/dist/Yogurt-mac-arm64.dmg
+# Signed (+ notarized) Mac installer to share: app/dist/GoGurt-mac-arm64.dmg
 # Needs the Developer ID certificate in the keychain and, to notarize, a notarytool profile:
-#   xcrun notarytool store-credentials yogurt-notary --apple-id <Apple ID> --team-id 2JNSQVN3N8
-# YOGURT_NOTARIZE=0 signs and checks without sending anything to Apple (a build to try on this Mac).
-# YOGURT_FUSES=0 leaves Electron's fuses as they come (the inspector on), for the local debugging only: never share it.
+#   xcrun notarytool store-credentials gogurt-notary --apple-id <Apple ID> --team-id 2JNSQVN3N8
+# GOGURT_NOTARIZE=0 signs and checks without sending anything to Apple (a build to try on this Mac).
+# GOGURT_FUSES=0 leaves Electron's fuses as they come (the inspector on), for the local debugging only: never share it.
 # Builds into dist/ only: with another output folder electron-builder packs the whole project.
 # To build while a copy from dist/ is running, run this in a separate checkout (git worktree).
 set -e
-ID="${YOGURT_SIGN_ID:-Christian Mathiesen (2JNSQVN3N8)}"
+ID="${GOGURT_SIGN_ID:-Christian Mathiesen (2JNSQVN3N8)}"
 LOCAL=0
-if [ "$ID" = 'Yogurt Local' ]; then
-  [ "${YOGURT_NOTARIZE:-1}" = 0 ] || { echo 'Yogurt Local requires YOGURT_NOTARIZE=0' >&2; exit 1; }
+if [ "$ID" = 'GoGurt Local' ]; then
+  [ "${GOGURT_NOTARIZE:-1}" = 0 ] || { echo 'GoGurt Local requires GOGURT_NOTARIZE=0' >&2; exit 1; }
   LOCAL=1
 fi
 cd "$(dirname "$0")/.."
-PROFILE="${YOGURT_NOTARY_PROFILE:-yogurt-notary}"
-APP=dist/mac-arm64/Yogurt.app
+PROFILE="${GOGURT_NOTARY_PROFILE:-gogurt-notary}"
+APP=dist/mac-arm64/GoGurt.app
 set --
 if [ "$LOCAL" = 1 ]; then
   # Pin the exact certificate; never silently fall back to ad-hoc or a different signer.
-  CERT=$(security find-identity -v -p codesigning | awk '/"Yogurt Local"$/ { print $2 }')
-  [ "${#CERT}" = 40 ] || { echo 'Create exactly one valid Yogurt Local code-signing identity.' >&2; exit 1; }
-  LOCAL_DIR=$(mktemp -d "${TMPDIR:-/tmp}/yogurt-local-sign.XXXXXX")
+  CERT=$(security find-identity -v -p codesigning | awk '/"GoGurt Local"$/ { print $2 }')
+  [ "${#CERT}" = 40 ] || { echo 'Create exactly one valid GoGurt Local code-signing identity.' >&2; exit 1; }
+  LOCAL_DIR=$(mktemp -d "${TMPDIR:-/tmp}/gogurt-local-sign.XXXXXX")
   trap 'rm -rf "$LOCAL_DIR"' EXIT
   for ent in mac mac.inherit; do
     cp "build/entitlements.$ent.plist" "$LOCAL_DIR/$ent.plist"
@@ -32,7 +32,7 @@ if [ "$LOCAL" = 1 ]; then
 const path = require('node:path')
 const dir = process.argv[2]
 console.log(JSON.stringify({ extends: path.resolve('electron-builder.yml'), publish: null, forceCodeSigning: true,
-  mac: { identity: 'Yogurt Local', notarize: false, entitlements: path.join(dir, 'mac.plist'),
+  mac: { identity: 'GoGurt Local', notarize: false, entitlements: path.join(dir, 'mac.plist'),
     entitlementsInherit: path.join(dir, 'mac.inherit.plist') } }))
 JS
   set -- --config "$LOCAL_DIR/config.json"
@@ -43,7 +43,7 @@ sh scripts/native.sh
 npx electron-vite build
 EXTRA=""
 # Electron's own defaults, fuse by fuse (the config file sets them; -c can't remove a setting)
-[ "${YOGURT_FUSES:-1}" = 0 ] && EXTRA="-c.electronFuses.runAsNode=true -c.electronFuses.enableNodeOptionsEnvironmentVariable=true -c.electronFuses.enableNodeCliInspectArguments=true -c.electronFuses.onlyLoadAppFromAsar=false -c.electronFuses.enableEmbeddedAsarIntegrityValidation=false"
+[ "${GOGURT_FUSES:-1}" = 0 ] && EXTRA="-c.electronFuses.runAsNode=true -c.electronFuses.enableNodeOptionsEnvironmentVariable=true -c.electronFuses.enableNodeCliInspectArguments=true -c.electronFuses.onlyLoadAppFromAsar=false -c.electronFuses.enableEmbeddedAsarIntegrityValidation=false"
 CSC_NAME="$ID" npx electron-builder --mac --publish never "$@" $EXTRA
 node scripts/mac-uuid.cjs "$APP"
 # the app holds only the built code: a source folder inside means the build settings weren't applied
@@ -72,8 +72,8 @@ done
 for h in whisper-server parakeet-server; do [ -x "$APP/Contents/Resources/bin/$h" ] || { echo "$h is not in the app" >&2; exit 1; }; done
 "$APP/Contents/Resources/bin/parakeet-server" --help >/dev/null 2>&1 || { echo "the packaged parakeet-server doesn't start" >&2; exit 1; }
 # and it reads a clip on this Mac's graphics (Metal), as it will in meetings, when its model is here: the one this Mac's
-# own Yogurt downloaded (only read), or YOGURT_PARAKEET_MODEL
-PK_MODEL="${YOGURT_PARAKEET_MODEL:-$HOME/Library/Application Support/Yogurt/models/asr/ggml-parakeet-tdt-0.6b-v3-q8_0.bin}"
+# own GoGurt downloaded (only read), or GOGURT_PARAKEET_MODEL
+PK_MODEL="${GOGURT_PARAKEET_MODEL:-$HOME/Library/Application Support/GoGurt/models/asr/ggml-parakeet-tdt-0.6b-v3-q8_0.bin}"
 if [ -f "$PK_MODEL" ]; then
   node scripts/whisper-smoke.mjs --engine parakeet --bin "$APP/Contents/Resources/bin/parakeet-server" --model "$PK_MODEL" \
     --wav native/.whisper-build/samples/jfk.wav --expect country,ask --silence --runs 1 --label packaged-parakeet-metal \
@@ -81,19 +81,19 @@ if [ -f "$PK_MODEL" ]; then
 else
   echo "no Parakeet model on this Mac ($PK_MODEL): the packaged parakeet-server was started, not asked to transcribe"
 fi
-codesign -d --entitlements - "$APP/Contents/Resources/bin/yogurt-audio" 2>/dev/null | grep -q device.audio-input || { echo "yogurt-audio can't use the microphone" >&2; exit 1; }
-if [ "${YOGURT_FUSES:-1}" != 0 ]; then
+codesign -d --entitlements - "$APP/Contents/Resources/bin/gogurt-audio" 2>/dev/null | grep -q device.audio-input || { echo "gogurt-audio can't use the microphone" >&2; exit 1; }
+if [ "${GOGURT_FUSES:-1}" != 0 ]; then
   pnpm exec electron-fuses read --app "$APP" | grep -q "RunAsNode is Disabled" || { echo "Electron's fuses aren't set" >&2; exit 1; }
 fi
-DMG=dist/Yogurt-mac-arm64.dmg
+DMG=dist/GoGurt-mac-arm64.dmg
 # electron-builder signed the disk image too (dmg.sign); signing it again here would change it after latest-mac.yml
 verify_identity "$DMG"
 if [ "$LOCAL" = 1 ]; then
   [ ! -e "$APP/Contents/Resources/app-update.yml" ] || { echo 'Local builds must not have a release feed' >&2; exit 1; }
-  [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")" = so.yogurt.app ] || exit 1
+  [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")" = so.gogurt.app ] || exit 1
 
 fi
-if [ "${YOGURT_NOTARIZE:-1}" = 0 ]; then
+if [ "${GOGURT_NOTARIZE:-1}" = 0 ]; then
   echo "Signed, not notarized: $(pwd)/$DMG"
   exit 0
 fi

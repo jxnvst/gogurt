@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.FrigadeHQ/yogurt",
-  "title": "Yogurt",
-  "description": "Read and search your meeting notes and transcripts from Yogurt, the free local meeting notes app.",
+  "name": "io.github.jxnvst/gogurt",
+  "title": "GoGurt",
+  "description": "Read and search your meeting notes and transcripts from GoGurt, the free local meeting notes app.",
   "websiteUrl": "https://yogurt.so",
   "repository": {
-    "url": "https://github.com/FrigadeHQ/yogurt",
+    "url": "https://github.com/jxnvst/gogurt",
     "source": "github",
     "subfolder": "integrations/mcp"
   },
@@ -13,7 +13,7 @@
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "yogurt-mcp",
+      "identifier": "gogurt-mcp",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"

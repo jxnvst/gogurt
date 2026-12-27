@@ -48,7 +48,7 @@ it('creates by default, destroys immediately, and recreates with the current rec
   expect(state.trays[1].setContextMenu).toHaveBeenCalled()
 })
 
-it('Quit Yogurt is the person quitting, so an AI app won\'t start Yogurt again (#147)', () => {
+it('Quit GoGurt is the person quitting, so an AI app won\'t start GoGurt again (#147)', () => {
   const tray = createTray({ show: true, ...actions() })
   tray.click('quit')
   expect(quitByUser).toHaveBeenCalledOnce()
@@ -134,7 +134,7 @@ it('records the event named in the menu and ignores a stale click after it disap
   expect(d.event).toHaveBeenCalledTimes(1)
 })
 
-it('Windows and Linux: a colour icon that turns to the recording one, the time in the tooltip, and a click opens Yogurt', () => {
+it('Windows and Linux: a colour icon that turns to the recording one, the time in the tooltip, and a click opens GoGurt', () => {
   const d = actions()
   const tray = createTray({ show: true, os: 'win32', ...d })
   const icon = state.trays[0]

@@ -1,7 +1,7 @@
 import tile from '../../../../build/icons/128x128.png'
 import { MARK, MARK_FIT, WORD } from '../../../shared/logo'
 
-/** The Yogurt mark. */
+/** The GoGurt mark. */
 export function Logo({ size = 28, className = 'text-accent' }: { size?: number; className?: string }) {
   return (
     <svg data-testid="logo" role="img" aria-label="GoGurt" width={size} height={size} viewBox="0 0 100 100" className={`shrink-0 ${className}`}>

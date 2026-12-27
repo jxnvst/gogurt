@@ -5,10 +5,10 @@ import {
   StdioClientTransport,
   type StdioServerParameters,
 } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { refusal, states, YogurtError } from "./errors";
+import { refusal, states, GoGurtError } from "./errors";
 
 export const helperPath =
-  "/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp";
+  "/Applications/GoGurt.app/Contents/Resources/bin/gogurt-mcp";
 export type Call = (
   name: string,
   args?: Record<string, unknown>,
@@ -26,21 +26,21 @@ export function createCaller(options?: Options): Call {
       try {
         await access(helperPath, constants.X_OK);
       } catch {
-        throw new YogurtError(states.missing);
+        throw new GoGurtError(states.missing);
       }
     }
     signal?.throwIfAborted();
     const server = options?.server ?? { command: helperPath };
     const transport = new StdioClientTransport({
       ...server,
-      env: { ...server.env, YOGURT_MCP_NO_LAUNCH: "1" },
+      env: { ...server.env, GOGURT_MCP_NO_LAUNCH: "1" },
       stderr: "pipe",
     });
     let stderr = "";
     transport.stderr?.on("data", (chunk: Buffer) => {
       stderr = (stderr + chunk.toString()).slice(-4096);
     });
-    const client = new Client({ name: "yogurt-raycast", version: "1.0.0" });
+    const client = new Client({ name: "gogurt-raycast", version: "1.0.0" });
     try {
       await client.connect(transport, {
         timeout: options?.timeout ?? 10000,
@@ -60,18 +60,18 @@ export function createCaller(options?: Options): Call {
           (part) => part.type !== "text" || typeof part.text !== "string",
         )
       ) {
-        throw new YogurtError(states.invalid);
+        throw new GoGurtError(states.invalid);
       }
       const text = result.content.map((part) => part.text).join("\n");
       if (result.isError) throw refusal(text);
       return text;
     } catch (error) {
-      if (error instanceof YogurtError || signal?.aborted) throw error;
+      if (error instanceof GoGurtError || signal?.aborted) throw error;
       if (/isn't running|is closed/i.test(stderr))
-        throw new YogurtError(states.closed);
+        throw new GoGurtError(states.closed);
       if (error instanceof Error && /timed out|timeout/i.test(error.message))
-        throw new YogurtError(states.timeout);
-      throw new YogurtError(states.connection);
+        throw new GoGurtError(states.timeout);
+      throw new GoGurtError(states.connection);
     } finally {
       await client.close().catch(() => undefined);
       await transport.close().catch(() => undefined);
@@ -79,4 +79,4 @@ export function createCaller(options?: Options): Call {
   };
 }
 
-export const callYogurt = createCaller();
+export const callGoGurt = createCaller();

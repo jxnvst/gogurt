@@ -3,7 +3,7 @@ import { MARK, MARK_FIT } from '../../../shared/logo'
 import { BOOT } from '../../../shared/onboarding'
 
 /**
- * While Yogurt starts: the mark with a soft light passing over it. It fades in only after BOOT.showAfterMs from the
+ * While GoGurt starts: the mark with a soft light passing over it. It fades in only after BOOT.showAfterMs from the
  * page's start (not from this mount), so a quick start never flashes it; App keeps it up for BOOT.minShownMs once seen.
  */
 export function BootScreen() {

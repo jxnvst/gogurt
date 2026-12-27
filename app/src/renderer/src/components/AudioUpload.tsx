@@ -24,7 +24,7 @@ export function AudioUploadDialog({ file, durationMs, status, closing, onStart, 
           <label htmlFor="upload-start-time">{t('Start time')}</label>
           <AudioUploadWhen key={file.token} disabled={busy} at={at} durationMs={durationMs} onChange={setAt}/>
         </div>}
-        {status?.phase==='error'&&<p className="text-xs text-danger" role="alert">{status.error==='busy'?t('Stop the recording first'):status.error==='format'?t('This audio format is not supported.'):t("Yogurt couldn't read this audio file.")}</p>}
+        {status?.phase==='error'&&<p className="text-xs text-danger" role="alert">{status.error==='busy'?t('Stop the recording first'):status.error==='format'?t('This audio format is not supported.'):t("GoGurt couldn't read this audio file.")}</p>}
       </div>
       <div className="modal-actions audio-upload-actions"><button type="button" className="ghost-btn" data-dialog-cancel disabled={!!closing||status?.phase==='done'||status?.phase==='cancelling'} onClick={onCancel}>{t('Cancel')}</button>{!reading&&<button type="submit" disabled={busy} aria-busy={busy} className="workspace-button primary audio-upload-submit"><span className="audio-upload-submit-label">{status?.phase==='error'?t('Try again'):t('Transcribe')}</span>{busy&&<span className="audio-upload-submit-icon" aria-hidden="true"><Loader className="flex-none" size={14}/></span>}</button>}</div>
     </form>
@@ -41,30 +41,30 @@ export function AudioUpload({ file, onClose, onCreated }: { file: AudioUploadFil
   useEffect(() => {
     let active = true
     setStatus({ phase: 'reading' })
-    void Promise.all([window.yogurt.audioUpload.inspect(file.token), new Promise(resolve => setTimeout(resolve, motion.surface))]).then(([duration]) => {
+    void Promise.all([window.gogurt.audioUpload.inspect(file.token), new Promise(resolve => setTimeout(resolve, motion.surface))]).then(([duration]) => {
       if (active) { setDuration(duration); setStatus(previous => previous?.phase === 'cancelling' ? previous : undefined) }
     }, () => { if (active) setStatus(previous => previous?.phase === 'cancelling' ? previous : { phase: 'error', error: 'read' }) })
     return () => { active = false }
   }, [file.token, attempt])
   useEffect(() => {
-    return window.yogurt.audioUpload.onStatus((token, next) => {
+    return window.gogurt.audioUpload.onStatus((token, next) => {
       if (token !== file.token) return
       setStatus(next)
-      if ((next.phase==='preparing'||next.phase==='done')&&next.meetingId&&!opening.current) { opening.current=next.meetingId;onCreated?.(next.meetingId);window.yogurt.nav.go(`/note/${next.meetingId}`) }
+      if ((next.phase==='preparing'||next.phase==='done')&&next.meetingId&&!opening.current) { opening.current=next.meetingId;onCreated?.(next.meetingId);window.gogurt.nav.go(`/note/${next.meetingId}`) }
     })
   }, [file, onClose, onCreated])
   return <AudioUploadDialog closing={closing} file={file} durationMs={durationMs} status={status} onInspect={() => setAttempt(n => n + 1)} onStart={(title, at) => {
     setStatus({ phase: 'preparing' })
-    void window.yogurt.audioUpload.start(file.token, title, at).catch(() => setStatus({ phase: 'error', error: 'read' }))
-  }} onCancel={() => {if(opening.current){onClose();return} setStatus({ phase: 'cancelling' }); void window.yogurt.audioUpload.cancel(file.token).then(onClose, () => setStatus({ phase: 'error', error: 'read' })) }} />
+    void window.gogurt.audioUpload.start(file.token, title, at).catch(() => setStatus({ phase: 'error', error: 'read' }))
+  }} onCancel={() => {if(opening.current){onClose();return} setStatus({ phase: 'cancelling' }); void window.gogurt.audioUpload.cancel(file.token).then(onClose, () => setStatus({ phase: 'error', error: 'read' })) }} />
 }
 
 /** The upload survives route changes when a call starts or another note opens. */
 export async function openAudioUpload(onCreated?: (id: string) => void) {
   try {
-    const file = await window.yogurt.audioUpload.pick()
+    const file = await window.gogurt.audioUpload.pick()
     if (file) document.dispatchEvent(new CustomEvent('audio-upload-open', { detail: { file, onCreated } }))
-  } catch { toasts.add({ title: t("Yogurt couldn't read this audio file.") }) }
+  } catch { toasts.add({ title: t("GoGurt couldn't read this audio file.") }) }
 }
 export function AudioUploadHost() {
   const [request, setRequest] = useState<{ file: AudioUploadFile; onCreated?: (id: string) => void }>()

@@ -85,7 +85,7 @@ beforeEach(async () => {
   vi.useFakeTimers()
   state.cursor = { x: 500, y: 400 }
   state.displays = [display(1, 0, 0, 1200, 800), display(2, -1000, -200, 1000, 900)]
-  vi.stubEnv('YOGURT_BACKGROUND', '0')
+  vi.stubEnv('GOGURT_BACKGROUND', '0')
   vi.resetModules(); state.handlers.clear(); state.windows.length = 0
   state.notifications.length = 0; state.fake = false; state.stopPending = false; state.supported = true
   state.finished.mockReset().mockResolvedValue(); open.mockReset(); stop.mockReset()
@@ -373,7 +373,7 @@ describe('finished meeting notifications', () => {
     expect(widget.snapshot().notice).toMatchObject({ title: 'Meeting captured', body: 'Review' })
     expect(state.notifications).toHaveLength(0)
   })
-  it('skips the success banner when Yogurt was in front, but still warns', async () => {
+  it('skips the success banner when GoGurt was in front, but still warns', async () => {
     vi.resetModules()
     const { createWidget } = await import('../src/main/widget')
     widget = createWidget({ open, stop: vi.fn(), foreground: () => true, platform: 'darwin' })
@@ -413,7 +413,7 @@ describe('finished meeting notifications', () => {
   })
   it.each(['fake', 'background', 'unsupported'] as const)('does not deliver a native notification in %s mode', async (mode) => {
     if (mode === 'background') {
-      vi.stubEnv('YOGURT_BACKGROUND', '1'); vi.resetModules()
+      vi.stubEnv('GOGURT_BACKGROUND', '1'); vi.resetModules()
       const { createWidget } = await import('../src/main/widget')
       widget = createWidget({ open, stop: vi.fn(), foreground: () => false, platform: 'darwin' })
       state.start!({ id: 'meeting', title: 'Review', startedAt: 0 })
@@ -434,7 +434,7 @@ describe('finished meeting notifications', () => {
 })
 
 describe('hidden, the recorder does no work (the audit: its 4/s clock and meter kept running behind the main window)', () => {
-  it('is throttled like any hidden window while Yogurt is in front, and runs freely while it floats', async () => {
+  it('is throttled like any hidden window while GoGurt is in front, and runs freely while it floats', async () => {
     let front = true
     const { createWidget } = await import('../src/main/widget')
     const w = createWidget({ open, stop: vi.fn(), foreground: () => front, platform: 'darwin' })
@@ -534,7 +534,7 @@ describe('the MacBook notch during a background recording', () => {
     expect(widget.snapshot().view?.meetingId).toBe('sample')
   })
 
-  it('shows the same panel when switching from Yogurt’s Space to another app’s Space', () => {
+  it('shows the same panel when switching from GoGurt’s Space to another app’s Space', () => {
     expect(win.setVisibleOnAllWorkspaces).toHaveBeenCalledWith(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
     const frame = win.getBounds()
     foreground = true; widget.visibilityChanged()

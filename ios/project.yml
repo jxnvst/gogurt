@@ -1,7 +1,7 @@
-# XcodeGen spec for the iPhone app: `xcodegen --spec ios/project.yml` regenerates ios/Yogurt.xcodeproj.
-name: Yogurt
+# XcodeGen spec for the iPhone app: `xcodegen --spec ios/project.yml` regenerates ios/GoGurt.xcodeproj.
+name: GoGurt
 options:
-  bundleIdPrefix: so.yogurt
+  bundleIdPrefix: so.gogurt
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -9,8 +9,8 @@ options:
 packages:
   WatchTransfer:
     path: WatchTransfer
-  YogurtKit:
-    path: YogurtKit
+  GoGurtKit:
+    path: GoGurtKit
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -19,42 +19,42 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "17"
 targets:
-  Yogurt:
+  GoGurt:
     type: application
     platform: iOS
     sources:
-      - path: Yogurt
+      - path: GoGurt
       - path: RecordingShared
       - path: RecordingAssets.xcassets
     dependencies:
-      - package: YogurtKit
+      - package: GoGurtKit
       - package: WatchTransfer
-      - target: YogurtRecording
+      - target: GoGurtRecording
         embed: true
-      - target: YogurtWatch
+      - target: GoGurtWatch
         embed: true
         link: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: so.yogurt.ios
-        PRODUCT_NAME: Yogurt
+        PRODUCT_BUNDLE_IDENTIFIER: so.gogurt.ios
+        PRODUCT_NAME: GoGurt
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: Yogurt/Info.plist
+        INFOPLIST_FILE: GoGurt/Info.plist
         ENABLE_PREVIEWS: YES
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) RECORDING_APP"
         SWIFT_STRICT_CONCURRENCY: complete
     info:
-      path: Yogurt/Info.plist
+      path: GoGurt/Info.plist
       properties:
-        CFBundleDisplayName: Yogurt
+        CFBundleDisplayName: GoGurt
         NSSupportsLiveActivities: true
         CFBundleURLTypes:
-          - CFBundleURLName: so.yogurt.ios.recording
-            CFBundleURLSchemes: [yogurt]
-        # the languages Localizable.xcstrings has, the same as desktop Yogurt's: iOS shows its per-app Language picker
+          - CFBundleURLName: so.gogurt.ios.recording
+            CFBundleURLSchemes: [gogurt]
+        # the languages Localizable.xcstrings has, the same as desktop GoGurt's: iOS shows its per-app Language picker
         CFBundleLocalizations:
           - en
           - ar
@@ -95,16 +95,16 @@ targets:
         UILaunchStoryboardName: LaunchGradient
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-        NSLocalNetworkUsageDescription: Yogurt finds your computer on this Wi-Fi to keep your meetings in sync. Nothing goes through the internet.
+        NSLocalNetworkUsageDescription: GoGurt finds your computer on this Wi-Fi to keep your meetings in sync. Nothing goes through the internet.
         NSBonjourServices:
-          - _yogurt._tcp
-        NSMicrophoneUsageDescription: Yogurt records your meetings so it can write the transcript and notes.
-        NSSpeechRecognitionUsageDescription: Yogurt turns your recordings into a transcript on this iPhone.
-        NSFaceIDUsageDescription: Yogurt can ask for Face ID before showing your meetings.
+          - _gogurt._tcp
+        NSMicrophoneUsageDescription: GoGurt records your meetings so it can write the transcript and notes.
+        NSSpeechRecognitionUsageDescription: GoGurt turns your recordings into a transcript on this iPhone.
+        NSFaceIDUsageDescription: GoGurt can ask for Face ID before showing your meetings.
         UIBackgroundModes:
           - audio
 
-  YogurtRecording:
+  GoGurtRecording:
     type: app-extension
     platform: iOS
     sources:
@@ -115,11 +115,11 @@ targets:
         excludes:
           - Info.plist
       - path: RecordingAssets.xcassets
-      - path: Yogurt/Localizable.xcstrings
+      - path: GoGurt/Localizable.xcstrings
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: so.yogurt.ios.recording
-        PRODUCT_NAME: YogurtRecording
+        PRODUCT_BUNDLE_IDENTIFIER: so.gogurt.ios.recording
+        PRODUCT_NAME: GoGurtRecording
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: RecordingWidgets/Info.plist
@@ -128,43 +128,43 @@ targets:
         SWIFT_STRICT_CONCURRENCY: complete
 
 
-  YogurtWatch:
+  GoGurtWatch:
     type: application
     platform: watchOS
     deploymentTarget: "26.0"
     sources:
-      - path: YogurtWatch
+      - path: GoGurtWatch
     dependencies:
       - package: WatchTransfer
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: so.yogurt.ios.watchkitapp
-        PRODUCT_NAME: YogurtWatch
+        PRODUCT_BUNDLE_IDENTIFIER: so.gogurt.ios.watchkitapp
+        PRODUCT_NAME: GoGurtWatch
         TARGETED_DEVICE_FAMILY: "4"
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: YogurtWatch/Info.plist
+        INFOPLIST_FILE: GoGurtWatch/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SDKROOT: watchos
         SWIFT_STRICT_CONCURRENCY: complete
         SKIP_INSTALL: YES
     info:
-      path: YogurtWatch/Info.plist
+      path: GoGurtWatch/Info.plist
       properties:
-        CFBundleDisplayName: Yogurt
+        CFBundleDisplayName: GoGurt
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true
-        WKCompanionAppBundleIdentifier: so.yogurt.ios
+        WKCompanionAppBundleIdentifier: so.gogurt.ios
         WKRunsIndependentlyOfCompanionApp: false
-        NSMicrophoneUsageDescription: Yogurt records audio on your watch and sends it to your iPhone.
+        NSMicrophoneUsageDescription: GoGurt records audio on your watch and sends it to your iPhone.
         UIBackgroundModes:
           - audio
 schemes:
-  Yogurt:
+  GoGurt:
     build:
       targets:
-        Yogurt: all
-  YogurtWatch:
+        GoGurt: all
+  GoGurtWatch:
     build:
       targets:
-        YogurtWatch: all
+        GoGurtWatch: all

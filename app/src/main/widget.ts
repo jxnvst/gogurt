@@ -12,10 +12,10 @@ import { isFake } from './paths'
 import { t, onLanguage } from '../shared/i18n'
 import { MAX_WIDGET_SURFACE, notchLayout, type DisplayNotch, widgetLayout, widgetDragLayout, widgetRestLayout, widgetSizedPill, widgetContains, type WidgetSurface, type WidgetLayout } from '../shared/widgetMorph'
 
-const BACKGROUND = process.env.YOGURT_BACKGROUND === '1'
+const BACKGROUND = process.env.GOGURT_BACKGROUND === '1'
 const FIRST_W = 79, FIRST_H = 42
 
-/** Remembered while Yogurt runs, including the next meeting and temporary warning cards. */
+/** Remembered while GoGurt runs, including the next meeting and temporary warning cards. */
 let lastWidth = FIRST_W
 let lastPosition: { x: number; y: number } | null = null
 
@@ -74,7 +74,7 @@ const broadcast = (channel: string, v: unknown) => { for (const w of BrowserWind
 export function createWidget(d: { open(meetingId: string): void; stop(meetingId: string): void; foreground(): boolean; recordingIndicator?(): RecordingIndicator; notch?(): DisplayNotch | null; os?: string
   /** the computer the windows are made for (a Mac's panel, a tool window elsewhere) */
   windowOs?: string
-  /** the computer Yogurt really runs on (tests pass one) */
+  /** the computer GoGurt really runs on (tests pass one) */
   platform?: NodeJS.Platform }) {
   const model = new WidgetModel(d.os)
   let speech = silentSpeech

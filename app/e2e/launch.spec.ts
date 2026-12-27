@@ -6,22 +6,22 @@ import { MARK } from '../src/shared/logo'
 
 const main = join(import.meta.dirname, '../out/main/index.js')
 
-test('@everywhere opens a window called Yogurt with the app shell', async () => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
-  const app = await electron.launch({ args: [main], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData } })
+test('@everywhere opens a window called GoGurt with the app shell', async () => {
+  const userData = mkdtempSync(join(tmpdir(), 'gogurt-e2e-'))
+  const app = await electron.launch({ args: [main], env: { ...process.env, GOGURT_FAKE: '1', GOGURT_USER_DATA: userData } })
   try {
     const page = await app.firstWindow()
     await expect(page.getByTestId('app-shell')).toBeVisible()
     await expect(page).toHaveTitle('GoGurt')
     // the bridge is there, and knows it's a test run
-    expect(await page.evaluate(() => window.yogurt.fake)).toBe(true)
+    expect(await page.evaluate(() => window.gogurt.fake)).toBe(true)
   } finally { await app.close() }
 })
 
-test('@everywhere shows the Yogurt mark at launch and on the sidebar menu button', async ({}, info) => {
-  const userData = mkdtempSync(join(tmpdir(), 'yogurt-e2e-'))
+test('@everywhere shows the GoGurt mark at launch and on the sidebar menu button', async ({}, info) => {
+  const userData = mkdtempSync(join(tmpdir(), 'gogurt-e2e-'))
   const app = await electron.launch({ args: [main], env: {
-    ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: userData, YOGURT_FAKE_BOOT_MS: '8000',
+    ...process.env, GOGURT_FAKE: '1', GOGURT_USER_DATA: userData, GOGURT_FAKE_BOOT_MS: '8000',
   } })
   try {
     const page = await app.firstWindow()

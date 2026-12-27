@@ -22,9 +22,9 @@ const stopsOf = (s: { store: Store; m: Meeting; stopWith: (m: Meeting) => void }
 const until = (check: () => void) => vi.waitFor(check, { timeout: 5000, interval: 10 })
 
 function setup(o: { source?: string; summaryLanguage?: () => string; me?: string; named?: () => Promise<void>; namesWaitMs?: number; voiced?: (id: string) => Promise<void>; reply?: string | ((prompt: string) => string); during?: () => void; load?: Promise<void>; title?: string; recording?: () => boolean; smallMac?: boolean; showLoading?: boolean } = {}) {
-  const d = mkdtempSync(join(tmpdir(), 'yogurt-notes-'))
+  const d = mkdtempSync(join(tmpdir(), 'gogurt-notes-'))
   dirs.push(d)
-  const store = openStore(join(d, 'yogurt.db'))
+  const store = openStore(join(d, 'gogurt.db'))
   stores.push(store)
   const m = store.createMeeting({ source: o.source, title: o.title ?? 'Sync', startedAt: 1, endedAt: 2, eventId: null, app: null, attendees: [], state: 'stopped' })
   store.addSegments([{ meetingId: m.id, track: 'them', startMs: 0, endMs: 1000, text: 'We ship Tuesday.', speaker: 'Priya Nair' }])
@@ -458,7 +458,7 @@ describe('hookNotes', () => {
     reopened.updateMeeting(id, { attendees: [ann] })
     expect(notes.view(id).peopleChanged).toBe(true)
   })
-  it('notes written before Yogurt kept who was there are not marked out of date for their attendees', async () => {
+  it('notes written before GoGurt kept who was there are not marked out of date for their attendees', async () => {
     const s = setup()
     s.store.updateMeeting(s.m.id, { attendees: [{ name: 'Ann Lee', email: null }] })
     s.store.setNotes(s.m.id, { enhanced: '## Old' })

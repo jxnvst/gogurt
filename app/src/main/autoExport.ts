@@ -47,7 +47,7 @@ export function pickName(stem: string, id: string, taken: Set<string>, onDisk: (
 /** the meeting id a file of ours carries in its front matter, wherever in it the person put it */
 export function idInFile(head: string): string | null {
   const front = frontMatter(head)
-  return front ? /^yogurt-id: *([\w-]+) *$/m.exec(front)?.[1] ?? null : null
+  return front ? /^gogurt-id: *([\w-]+) *$/m.exec(front)?.[1] ?? null : null
 }
 
 /** the lines of a file's front matter, or undefined when it has none or the one it has never closes */
@@ -59,8 +59,8 @@ function frontMatter(text: string): string | undefined {
 export function keepFrontMatter(previous: string, generated: string): string {
   const old = frontMatter(previous)
   const fresh = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/.exec(generated)
-  if (old === undefined || !fresh || !/^yogurt-id:/m.test(old)) return generated
-  const kept = old.split(/\r?\n/).filter((line) => !/^yogurt-id:/.test(line))
+  if (old === undefined || !fresh || !/^gogurt-id:/m.test(old)) return generated
+  const kept = old.split(/\r?\n/).filter((line) => !/^gogurt-id:/.test(line))
   return ['---', fresh[1], ...kept, '---', fresh[2]].join('\n')
 }
 
@@ -88,7 +88,7 @@ export function recordingLine(audio: AudioCopies): string {
 export function exportMarkdown(m: Meeting, notes: Notes, segments: Segment[], credit: boolean, audio: AudioCopies = {}): string {
   const summary = notes.enhanced != null
   const body = toMarkdownFile(m, summary ? notes.enhanced! : notes.mine, segments, credit, summary ? notes.mine : '', recordingLine(audio))
-  return `---\nyogurt-id: ${m.id}\n---\n\n${body}`
+  return `---\ngogurt-id: ${m.id}\n---\n\n${body}`
 }
 
 /** Write once a meeting has been quiet for quietMs, but at least every maxMs while it keeps changing */
@@ -172,7 +172,7 @@ export function createAutoExporter(d: {
 
   /** a whole file or none: a syncing app never sees half of one */
   async function whole(file: string, put: (tmp: string) => Promise<void>) {
-    const tmp = join(dirname(file), `.${randomUUID()}.yogurt-tmp`)
+    const tmp = join(dirname(file), `.${randomUUID()}.gogurt-tmp`)
     try {
       await put(tmp)
       await rename(tmp, file)
@@ -181,7 +181,7 @@ export function createAutoExporter(d: {
 
   /**
    * Each side's recording beside the note, copied again only when its size changed (a resumed meeting). A copy stays,
-   * with its link, after its recording is deleted in Yogurt. A file of that name that isn't ours is left alone,
+   * with its link, after its recording is deleted in GoGurt. A file of that name that isn't ours is left alone,
    * unless it is the same size: then it is ours from before the index was lost.
    */
   async function copyAudio(dir: string, id: string, noteName: string, was: AudioCopies = {}): Promise<AudioCopies> {

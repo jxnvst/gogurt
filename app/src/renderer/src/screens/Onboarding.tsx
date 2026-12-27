@@ -22,10 +22,10 @@ export function Onboarding({ state, plan, onDone }: { state: SetupState; plan: O
   const screens = useMemo(() => screensOf(plan.steps), [plan])
   const [stage, setStage] = useState<'intro' | 'steps' | 'granola' | 'progress'>(plan.intro ? 'intro' : screens.length ? 'steps' : plan.granola ? 'granola' : 'progress')
   const [i, setI] = useState(0)
-  const finish = () => { setStage('progress'); void window.yogurt.onboarding.done().finally(onDone) }
+  const finish = () => { setStage('progress'); void window.gogurt.onboarding.done().finally(onDone) }
   const afterPermissions = () => plan.granola ? setStage('granola') : finish()
   const introDone = () => {
-    void window.yogurt.onboarding.introSeen()
+    void window.gogurt.onboarding.introSeen()
     if (screens.length) setStage('steps'); else afterPermissions()
   }
   const next = () => { if (i + 1 < screens.length) setI(i + 1); else afterPermissions() }
@@ -36,10 +36,10 @@ export function Onboarding({ state, plan, onDone }: { state: SetupState; plan: O
   return (
     <div data-testid="onboarding" data-phase={state.phase} data-stage={stage} className="setup-screen">
       {stage === 'intro' ? <Welcome state={state} progress={progress} onDone={introDone} />
-        : stage === 'steps' && screen ? (screen.id === 'calendar' && window.yogurt.capabilities.calendarLink
+        : stage === 'steps' && screen ? (screen.id === 'calendar' && window.gogurt.capabilities.calendarLink
           ? <CalendarLinkScreen key={screen.id} state={state} progress={progress} onNext={next} />
           : <PermissionScreen key={screen.id} screen={screen} state={state} progress={progress} onNext={next} />)
-          : stage === 'granola' ? <GranolaStep state={state} progress={progress} onNext={() => { void window.yogurt.granola.dismiss().finally(finish) }} />
+          : stage === 'granola' ? <GranolaStep state={state} progress={progress} onNext={() => { void window.gogurt.granola.dismiss().finally(finish) }} />
           : <Ready state={state} />}
     </div>
   )
@@ -112,7 +112,7 @@ function GranolaStep({ state, progress, onNext }: { state: SetupState; progress:
   const selectingKey = picking && method === 'key' && !status?.hasKey
   const background = t("You can continue setup and track progress in Settings.")
   let title = t('Bring your notes from Granola')
-  let text = t("Sign in to Granola and Yogurt brings in your meetings.")
+  let text = t("Sign in to Granola and GoGurt brings in your meetings.")
   if (method === 'csv') text = t("Works on any Granola plan. In Granola, open Settings → Profile → Generate CSV, then choose the file Granola emails you.")
   if (method === 'key') text = t("For Granola Business and Enterprise. In Granola, open Settings → Connectors → API keys and create a key.")
   if (found && !result) text = t('{count} meetings', { count: found })
@@ -123,7 +123,7 @@ function GranolaStep({ state, progress, onNext }: { state: SetupState; progress:
   else if (phase === 'importing') { title = t('Importing…'); text = background }
   else if (problem) { title = t("Couldn't import notes"); text = problem }
   else if (matching && status.stopped) { title = t('Import cancelled.'); text = background }
-  else if (matching && status.cancelled) { title = t('Sign-in cancelled.'); text = t("Sign in to Granola and Yogurt brings in your meetings.") }
+  else if (matching && status.cancelled) { title = t('Sign-in cancelled.'); text = t("Sign in to Granola and GoGurt brings in your meetings.") }
   else if (done) {
     title = result?.total ? (result.failures.length ? t("Couldn't import notes") : t('All set')) : t('No meetings')
     text = result?.total ? t('Open Meetings to read your notes.') : t('No meetings found in Granola.')
@@ -141,11 +141,11 @@ function GranolaStep({ state, progress, onNext }: { state: SetupState; progress:
   useFocus(primary, [phase, !!status, done])
   const mainAction = () => {
     if (!status) retryStatus()
-    else if (phase === 'connecting') void window.yogurt.granola.cancelConnect()
+    else if (phase === 'connecting') void window.gogurt.granola.cancelConnect()
     else if (next) onNext()
     else if (method === 'csv') choose()
-    else if (method === 'key') { if (found) void act(() => window.yogurt.granola.importApi()); else void find() }
-    else void act(() => status?.connected ? window.yogurt.granola.importConnected() : window.yogurt.granola.connect(true))
+    else if (method === 'key') { if (found) void act(() => window.gogurt.granola.importApi()); else void find() }
+    else void act(() => status?.connected ? window.gogurt.granola.importConnected() : window.gogurt.granola.connect(true))
   }
   const disabled = !status ? !error : !next && phase !== 'connecting' && (busy || (selectingKey && !key.trim()))
   return <Layout testId="granola-onboarding" step="granola" motionKey="granola" state={state} progress={progress}
@@ -173,7 +173,7 @@ function GranolaStep({ state, progress, onNext }: { state: SetupState; progress:
   />
 }
 
-/** What Yogurt is, in the website's words */
+/** What GoGurt is, in the website's words */
 function Welcome({ state, progress, onDone }: { state: SetupState; progress: Progress; onDone(): void }) {
   const c = screenCopy('welcome')
   const primary = useRef<HTMLButtonElement>(null)
@@ -238,7 +238,7 @@ function Ask({ screen, step, leaving, state, progress, onOn, onLater }: {
   const label = back ? t('Continue') : away || denied ? t('Open System Settings') : t('Allow')
   const note = away ? <GuideNote kind={kind} />
     : flow.phase === 'failed' ? <p data-testid="step-access-status" role="status" className="ob-note">{t("Couldn't check access. Try again.")}</p>
-      : flow.phase === 'idle' && denied ? <p data-testid="step-access-status" role="status" className="ob-note">{t('This was turned off before, so only System Settings can turn it on. Yogurt shows you where.')}</p>
+      : flow.phase === 'idle' && denied ? <p data-testid="step-access-status" role="status" className="ob-note">{t('This was turned off before, so only System Settings can turn it on. GoGurt shows you where.')}</p>
         : null
   // the picture changes only when there is a new thing to show: System Settings, or the screen's own drawing
   const art = away ? <SettingsArt kind={kind} /> : <ScreenArt kind={kind} />
@@ -246,7 +246,7 @@ function Ask({ screen, step, leaving, state, progress, onOn, onLater }: {
     <Layout
       testId="onboarding-step" step={screen.id} kind={kind} motionKey={away ? `${screen.id}-away` : screen.id}
       art={art} progress={progress} state={state} note={note}
-      title={away ? t('Turn on Yogurt in System Settings') : back ? t('All set') : sc.title}
+      title={away ? t('Turn on GoGurt in System Settings') : back ? t('All set') : sc.title}
       text={away ? c.where : back ? t('{name} is on. You can change this any time in Settings.', { name: c.name }) : sc.text}
       actions={<>
         <button ref={primary} data-testid="step-allow" aria-describedby="step-reason" disabled={busy}
@@ -259,7 +259,7 @@ function Ask({ screen, step, leaving, state, progress, onOn, onLater }: {
   )
 }
 
-/** Under the buttons while System Settings is open: that Yogurt notices by itself, what to do if it isn't listed, and a reopen for the ones that need it */
+/** Under the buttons while System Settings is open: that GoGurt notices by itself, what to do if it isn't listed, and a reopen for the ones that need it */
 function GuideNote({ kind }: { kind: PermissionKind }) {
   const [failed, setFailed] = useState(false)
   return (
@@ -268,14 +268,14 @@ function GuideNote({ kind }: { kind: PermissionKind }) {
       <details key={kind} className="ob-guide-help">
         <summary>{t('Still not working?')}</summary>
         <div className="ob-guide-help-content">
-        {(kind === 'accessibility' || kind === 'systemAudio') && <p>{t('Not in the list? Click +, then choose Yogurt in Applications.')}</p>}
-        <p>{t('If you turned access on and this stays open, restart Yogurt.')}</p>
+        {(kind === 'accessibility' || kind === 'systemAudio') && <p>{t('Not in the list? Click +, then choose GoGurt in Applications.')}</p>}
+        <p>{t('If you turned access on and this stays open, restart GoGurt.')}</p>
         <button data-testid="settings-guide-relaunch" className="workspace-button no-drag" onClick={() => {
-          void window.yogurt.permissions.relaunch().then((ok) => setFailed(!ok), () => setFailed(true))
-        }}>{t('Restart Yogurt')}</button>
+          void window.gogurt.permissions.relaunch().then((ok) => setFailed(!ok), () => setFailed(true))
+        }}>{t('Restart GoGurt')}</button>
       </div>
       </details>
-      {failed && <p role="alert" className="ob-note-line ob-note-error">{t("Yogurt couldn't reopen. Quit it from the menu bar and open it again.")}</p>}
+      {failed && <p role="alert" className="ob-note-line ob-note-error">{t("GoGurt couldn't reopen. Quit it from the menu bar and open it again.")}</p>}
     </div>
   )
 }
@@ -291,7 +291,7 @@ function Ready({ state }: { state: SetupState }) {
       testId="setup-ready" motionKey={error ? 'error' : 'ready'} art={<ReadyArt fraction={state.fraction} paused={error} onShown={setShown} />}
       title={error ? t("Couldn't finish setting up") : c.title} text={error ? state.message ?? '' : c.text} textTestId={error ? 'setup-error' : undefined}
       actions={error ? (
-        <button data-testid="setup-retry" className="ob-button primary no-drag" onClick={() => void window.yogurt.setup.retry()}>{t('Try again')}</button>
+        <button data-testid="setup-retry" className="ob-button primary no-drag" onClick={() => void window.gogurt.setup.retry()}>{t('Try again')}</button>
       ) : (
         <div className="ob-progress">
           <div data-testid="setup-progress" role="progressbar" aria-label={transcriptionPhase(state)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} className="ob-progress-track">

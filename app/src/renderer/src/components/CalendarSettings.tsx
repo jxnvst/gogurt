@@ -28,8 +28,8 @@ let expanded = false
 
 export function CalendarSettings({ connect = false, access, onAccessChanged }: { connect?: boolean; access?: Access; onAccessChanged?(): void } = {}) {
   // Windows and Linux: calendars are pasted calendar links, connected and removed here (and in the first run)
-  const link = !!globalThis.window?.yogurt?.capabilities?.calendarLink
-  const [view, setView] = useState<Awaited<ReturnType<typeof window.yogurt.calendar.list>>>()
+  const link = !!globalThis.window?.gogurt?.capabilities?.calendarLink
+  const [view, setView] = useState<Awaited<ReturnType<typeof window.gogurt.calendar.list>>>()
   const [busy, setBusy] = useState(false)
   const [saving, setSaving] = useState(new Set<string>())
   const pending = useRef(new Set<string>())
@@ -50,7 +50,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
     if (connect) { setOpen(true); setForm('requested') }
   }, [connect])
   const reload = useCallback(() => {
-    void window.yogurt.calendar.list().then(setView, () => setView({ status: 'error', calendars: [], hideEventsWithoutCallLink: false }))
+    void window.gogurt.calendar.list().then(setView, () => setView({ status: 'error', calendars: [], hideEventsWithoutCallLink: false }))
   }, [])
   useEffect(() => { reload(); window.addEventListener('focus', reload); return () => window.removeEventListener('focus', reload) }, [reload])
   const choose = async (id: string, enabled: boolean) => {
@@ -59,7 +59,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
     pending.current.add(id); setSaving(new Set(pending.current)); setError(false)
     setView((v) => v && { ...v, calendars: v.calendars.map((c) => c.id === id ? { ...c, enabled } : c) })
     try {
-      if (!await window.yogurt.calendar.setEnabled(id, enabled)) throw new Error('Calendar unavailable')
+      if (!await window.gogurt.calendar.setEnabled(id, enabled)) throw new Error('Calendar unavailable')
     } catch {
       setError(true)
       setView(v => v && { ...v, calendars: v.calendars.map(c => c.id === id ? { ...c, enabled: previous ?? !enabled } : c) })
@@ -71,7 +71,7 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
     setError(false)
     setView(v => v && { ...v, hideEventsWithoutCallLink: hide })
     try {
-      if (!await window.yogurt.calendar.setHideWithoutLink(hide)) throw new Error('Calendar unavailable')
+      if (!await window.gogurt.calendar.setHideWithoutLink(hide)) throw new Error('Calendar unavailable')
     } catch {
       setError(true)
       setView(v => v && { ...v, hideEventsWithoutCallLink: !hide })
@@ -82,10 +82,10 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
   const sys = view?.systemStatus ?? view?.status
   const removeLink = async (id: string) => {
     setBusy(true); setError(false)
-    try { if (!await window.yogurt.calendar.removeLink(id)) throw new Error('Calendar unavailable') } catch { setError(true) } finally { setBusy(false); reload() }
+    try { if (!await window.gogurt.calendar.removeLink(id)) throw new Error('Calendar unavailable') } catch { setError(true) } finally { setBusy(false); reload() }
   }
   const summary = !view ? t('Loading calendars…')
-    : view.status === 'error' ? t("Yogurt couldn't read your calendars.")
+    : view.status === 'error' ? t("GoGurt couldn't read your calendars.")
     : view.status !== 'granted' ? (link ? t('Connect a calendar to see your meetings.') : t('Allow calendar access to choose your calendars.'))
     : !view.calendars.length ? (link ? t('Connect a calendar to see your meetings.') : t('No calendars found on this Mac.'))
     : !selected.length ? t('No calendars selected.')
@@ -96,18 +96,18 @@ export function CalendarSettings({ connect = false, access, onAccessChanged }: {
     <h2 className="settings-section-heading">{t('Calendars')}</h2>
     <div className="settings-group settings-calendars">
       {!link && <LoadingContent pending={!access}><ul><PermissionRow kind="calendar" status={access} onAsk={() => {
-        void window.yogurt.permissions.request('calendar').then(() => { reload(); onAccessChanged?.() })
+        void window.gogurt.permissions.request('calendar').then(() => { reload(); onAccessChanged?.() })
       }} /></ul></LoadingContent>}
       <button type="button" data-testid="calendar-settings-toggle" aria-expanded={open} aria-controls="settings-calendar-list" onClick={() => { expanded = !open; setOpen(expanded) }} className="settings-row settings-disclosure">
         <span className="settings-row-copy">
           <LoadingContent pending={!view} skeleton={<span className="settings-label settings-calendar-summary"><span className="loading-bar" style={{ width: 150 }} /></span>}><span data-testid="calendar-settings-summary" className="settings-label settings-calendar-summary" title={summary}>{summary}</span></LoadingContent>
-          <span className="settings-description block">{t('Yogurt reads these calendars and never changes them.')}</span>
+          <span className="settings-description block">{t('GoGurt reads these calendars and never changes them.')}</span>
         </span>
         <span className="settings-row-arrow"><ChevronDown size={16} aria-hidden="true" /></span>
       </button>
       <CalendarDisclosure id="settings-calendar-list" open={open}><div className="settings-calendar-list">
         <LoadingContent pending={!view} skeleton={<Loading layout="calendars" />}>{view && <>{readFailed && <div className="settings-row">
-            <p className="settings-description settings-row-copy">{t("Yogurt couldn't read your calendars.")}</p>
+            <p className="settings-description settings-row-copy">{t("GoGurt couldn't read your calendars.")}</p>
             <button className="workspace-button" onClick={reload}>{t('Try again')}</button>
           </div>}
           {!link && sys === 'granted' && !view.calendars.some((c) => !c.link) && <p className="settings-row settings-description">{t('No calendars found on this Mac.')}</p>}

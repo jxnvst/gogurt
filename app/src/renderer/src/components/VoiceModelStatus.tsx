@@ -11,15 +11,15 @@ export function VoiceModelStatus() {
   const pending = useRef(false)
   useEffect(() => {
     let current = false, active = true
-    const off = window.yogurt.voiceModel.onState(next => { current = true; setState(next); setRetryFailed(false) })
-    void window.yogurt.voiceModel.state().then(next => { if (active && !current) setState(next) })
+    const off = window.gogurt.voiceModel.onState(next => { current = true; setState(next); setRetryFailed(false) })
+    void window.gogurt.voiceModel.state().then(next => { if (active && !current) setState(next) })
     return () => { active = false; off() }
   }, [])
   const retry = async () => {
     if (pending.current) return
     pending.current = true
     setRetrying(true); setRetryFailed(false)
-    try { await window.yogurt.voiceModel.retry() } catch { setRetryFailed(true) }
+    try { await window.gogurt.voiceModel.retry() } catch { setRetryFailed(true) }
     finally { pending.current = false; setRetrying(false) }
   }
   if (state.phase === 'off') return null
@@ -39,6 +39,6 @@ export function VoiceModelStatus() {
     {state.phase === 'failed' && <button type="button" data-testid="voice-model-retry" className="text-action" disabled={retrying} onClick={() => retry()}>
       {retrying ? t('Retrying…') : t('Retry download')}
     </button>}
-    {retryFailed && <p className="basis-full text-danger">{t("Yogurt couldn't restart the download.")}</p>}
+    {retryFailed && <p className="basis-full text-danger">{t("GoGurt couldn't restart the download.")}</p>}
   </div>
 }

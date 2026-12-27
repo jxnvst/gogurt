@@ -10,7 +10,7 @@
  *
  * Surfaces it mounts on: the Widget (minimized / chat-box), the notch, and the
  * expanded meeting view — same component, three hosts. Reads from the GoGurt
- * IPC bridge (`window.yogurt.gogurt`), which the main process wires to the
+ * IPC bridge (`window.gogurt.gogurt`), which the main process wires to the
  * relay. If no questions are queued it shows the live candidate words rolling
  * in, so the interviewer never waits for a prompt to know GoGurt is listening.
  */
@@ -31,7 +31,7 @@ export interface GoGurtCard {
 }
 
 // read lazily: tests import the widget without a window (node), and the bridge is only there in Electron
-const bridge = () => (typeof window === 'undefined' ? undefined : (window as any).yogurt?.gogurt)
+const bridge = () => (typeof window === 'undefined' ? undefined : (window as any).gogurt?.gogurt)
 
 export function GoGurtQuestionPanel({ compact = false }: { compact?: boolean }) {
   const [cards, setCards] = useState<GoGurtCard[]>([])

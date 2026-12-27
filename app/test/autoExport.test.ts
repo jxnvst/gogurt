@@ -57,24 +57,24 @@ describe('pickName', () => {
 
 describe('idInFile', () => {
   it('reads the meeting id from the front matter', () => {
-    expect(idInFile('---\nyogurt-id: abc-123\n---\n\n# Hi')).toBe('abc-123')
-    expect(idInFile('---\r\nyogurt-id: abc\r\n---')).toBe('abc')
+    expect(idInFile('---\ngogurt-id: abc-123\n---\n\n# Hi')).toBe('abc-123')
+    expect(idInFile('---\r\ngogurt-id: abc\r\n---')).toBe('abc')
   })
   it('is null for any other file', () => {
-    expect(idInFile('# Notes\nyogurt-id: abc')).toBeNull()
+    expect(idInFile('# Notes\ngogurt-id: abc')).toBeNull()
     expect(idInFile('')).toBeNull()
   })
   it('finds it wherever the person put it, such as after a property they added', () => {
-    expect(idInFile('---\nproject: Atlas\nyogurt-id: abc-123\ntags: [work]\n---\n\n# Hi')).toBe('abc-123')
-    expect(idInFile('---\nproject: Atlas\n---\n\nyogurt-id: abc')).toBeNull()
+    expect(idInFile('---\nproject: Atlas\ngogurt-id: abc-123\ntags: [work]\n---\n\n# Hi')).toBe('abc-123')
+    expect(idInFile('---\nproject: Atlas\n---\n\ngogurt-id: abc')).toBeNull()
   })
 })
 
 describe('keepFrontMatter', () => {
-  const generated = '---\nyogurt-id: m1\n---\n\n# Roadmap\n'
-  it('keeps the properties the person added, and only one yogurt-id', () => {
-    const kept = keepFrontMatter('---\nproject: Atlas\nyogurt-id: m1\nstatus: draft\n---\n\n# Old\n', generated)
-    expect(kept).toBe('---\nyogurt-id: m1\nproject: Atlas\nstatus: draft\n---\n\n# Roadmap\n')
+  const generated = '---\ngogurt-id: m1\n---\n\n# Roadmap\n'
+  it('keeps the properties the person added, and only one gogurt-id', () => {
+    const kept = keepFrontMatter('---\nproject: Atlas\ngogurt-id: m1\nstatus: draft\n---\n\n# Old\n', generated)
+    expect(kept).toBe('---\ngogurt-id: m1\nproject: Atlas\nstatus: draft\n---\n\n# Roadmap\n')
   })
   it('takes the generated body and the generated id when the file had none', () => {
     expect(keepFrontMatter('# Notes\n', generated)).toBe(generated)
@@ -90,7 +90,7 @@ describe('exportMarkdown', () => {
   const segments = [seg(0, 'me', 'Hello there.'), seg(65_000, 'them', 'Hi!', 'Ada')]
   it('has the id up front, then title, date, people, summary, own notes and the transcript with names and times', () => {
     const out = exportMarkdown(meeting(), { mine: 'call the bank', enhanced: '## Summary\n- ship it', edited: false }, segments, false)
-    expect(out.startsWith('---\nyogurt-id: m1\n---\n\n# Roadmap\n')).toBe(true)
+    expect(out.startsWith('---\ngogurt-id: m1\n---\n\n# Roadmap\n')).toBe(true)
     expect(out).toContain('With: Ada, Lin')
     expect(out.indexOf('## Summary')).toBeLessThan(out.indexOf('## My notes'))
     expect(out.indexOf('call the bank')).toBeGreaterThan(out.indexOf('## My notes'))
@@ -179,7 +179,7 @@ describe('createAutoExporter', () => {
 
   beforeEach(() => {
     store = openStore(':memory:')
-    root = mkdtempSync(join(tmpdir(), 'yogurt-auto-export-'))
+    root = mkdtempSync(join(tmpdir(), 'gogurt-auto-export-'))
     folder = join(root, 'Notes'); mkdirSync(folder)
     on = true; busy = new Set(); now = 0; statuses.length = 0; recordings = undefined
     vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -214,7 +214,7 @@ describe('createAutoExporter', () => {
     const m = add('Standup')
     await settle(x)
     const file = join(folder, files()[0])
-    writeFileSync(file, readFileSync(file, 'utf8').replace(`yogurt-id: ${m.id}`, `project: Atlas\nyogurt-id: ${m.id}\nstatus: draft`))
+    writeFileSync(file, readFileSync(file, 'utf8').replace(`gogurt-id: ${m.id}`, `project: Atlas\ngogurt-id: ${m.id}\nstatus: draft`))
     await settle(x)
     expect(readFileSync(file, 'utf8')).toContain('project: Atlas')
     store.setNotes(m.id, { mine: 'later' }); await settle(x)
@@ -222,7 +222,7 @@ describe('createAutoExporter', () => {
     expect(after).toContain('project: Atlas')
     expect(after).toContain('status: draft')
     expect(after).toContain('later')
-    expect(after.match(/^yogurt-id:/gm)).toHaveLength(1)
+    expect(after.match(/^gogurt-id:/gm)).toHaveLength(1)
   })
 
   it('leaves a file whose front matter never closes as it is, and writes beside it', async () => {
@@ -230,7 +230,7 @@ describe('createAutoExporter', () => {
     const m = add('Standup')
     await settle(x)
     const file = join(folder, files()[0])
-    writeFileSync(file, `---\nproject: Atlas\nyogurt-id: ${m.id}\n\n# Half written\n`)
+    writeFileSync(file, `---\nproject: Atlas\ngogurt-id: ${m.id}\n\n# Half written\n`)
     store.setNotes(m.id, { mine: 'later' }); await settle(x)
     expect(readFileSync(file, 'utf8')).toContain('Half written')
     expect(files().some((name) => name.includes('(2)'))).toBe(true)
@@ -376,7 +376,7 @@ describe('createAutoExporter', () => {
       expect(note('2026-03-07 0905 Daily.md')).toContain('(2026-03-07%200905%20Daily%20-%20me.m4a)')
     })
 
-    it('keeps the copy and its link after the recording is deleted in Yogurt, or the option is turned off', async () => {
+    it('keeps the copy and its link after the recording is deleted in GoGurt, or the option is turned off', async () => {
       const x = make(); x.start()
       const m = add('Sync'); record(m.id, 'me', 'my voice'); await settle(x)
       rmSync(join(recordings!, m.id), { recursive: true })

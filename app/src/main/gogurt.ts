@@ -1,7 +1,7 @@
 /**
  * gogurt.ts — the Gogurt mod (ALL GoGurt changes live here, self-contained).
  *
- * What this is: Yogurt + a two-way AI channel, built for live interviews.
+ * What this is: GoGurt + a two-way AI channel, built for live interviews.
  * Jaison (2026-12-07): "the use case is I'm interviewing people for a CTO role
  * and you can ask questions to their answers in real time."
  *
@@ -69,7 +69,7 @@ let state: GoGurtState = { enabled: GOGURT_MODE, meetingId: null, lastSentMs: 0,
 let onQuestion: ((q: string) => void) | null = null;
 const buffered: string[] = [];
 
-/** Reading a live utterance: Yogurt uses a trailing '~' for unsettled/transient. */
+/** Reading a live utterance: GoGurt uses a trailing '~' for unsettled/transient. */
 function transientOfRaw(raw: string): boolean {
   return String(raw).trim().endsWith("~");
 }
@@ -114,7 +114,7 @@ export function gogurtMeeting(meetingId: string | null): void {
   state.meetingId = meetingId;
 }
 
-/** Tell whether a raw live string is unsettled (Yogurt's trailing '~'). */
+/** Tell whether a raw live string is unsettled (GoGurt's trailing '~'). */
 export function transientOf(raw: string): boolean {
   return transientOfRaw(raw);
 }
@@ -124,7 +124,7 @@ export function transientOf(raw: string): boolean {
 // stop). GoGurt keeps its own recent raw candidate audio so it can re-read on
 // demand instead of going silent — local, no extra engine, just reliable.
 const WINDOW_MS = 4000; // keep the last ~4s of candidate speech
-const RATE = 48000;      // Yogurt capture rate (see capture.ts) — adjusted by pcm()
+const RATE = 48000;      // GoGurt capture rate (see capture.ts) — adjusted by pcm()
 let pcmRing: Float32Array = new Float32Array(0);
 let pcmStartMs = 0;
 

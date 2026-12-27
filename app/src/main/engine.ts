@@ -27,10 +27,10 @@ export const deviceLost = (message: string): boolean => /ErrorDeviceLost|VK_ERRO
 
 /**
  * Linux (#32): Electron's own allocator traps (SIGILL, code 132) on one allocation over 2 GiB, and llama.cpp makes one
- * when the model runs on the processor (its repacked weights, a big context). libyogurt-bigalloc.so (native/bigalloc)
+ * when the model runs on the processor (its repacked weights, a big context). libgogurt-bigalloc.so (native/bigalloc)
  * sends those to mmap instead. Only the notes engine gets it, and only when it was shipped.
  */
-export const SHIM = 'libyogurt-bigalloc.so'
+export const SHIM = 'libgogurt-bigalloc.so'
 export const engineShim = (platform: string, candidates: string[], exists: (p: string) => boolean): string | undefined =>
   // LD_PRELOAD splits on spaces and colons, so a path with one would never load
   platform === 'linux' ? candidates.find((p) => !/[\s:]/.test(p) && exists(p)) : undefined
@@ -167,9 +167,9 @@ export class UtilityEngine implements Engine {
       ...process.env,
       ...(preload ? { LD_PRELOAD: [preload, process.env.LD_PRELOAD].filter(Boolean).join(':') } : {}),
       // off wins: without the card is without it, whichever build
-      ...(this.cpuOnly ? { YOGURT_ENGINE_GPU: 'off' } : vulkan ? { YOGURT_ENGINE_GPU: 'vulkan' } : {}),
+      ...(this.cpuOnly ? { GOGURT_ENGINE_GPU: 'off' } : vulkan ? { GOGURT_ENGINE_GPU: 'vulkan' } : {}),
     } : undefined
-    const proc = utilityProcess.fork(this.workerPath, [], { serviceName: 'Yogurt Notes', ...(env ? { env } : {}) })
+    const proc = utilityProcess.fork(this.workerPath, [], { serviceName: 'GoGurt Notes', ...(env ? { env } : {}) })
     this.loaded = false
     proc.on('message', (e: EngineEvent) => {
       if (e.type === 'log') { console[e.level]('NOTES', e.text); return }
@@ -218,7 +218,7 @@ export class UtilityEngine implements Engine {
   private call<T>(req: Req, onToken?: (t: string) => void, signal?: AbortSignal): { id: number; done: Promise<T> } {
     const id = this.nextId++
     if (signal?.aborted) return { id, done: Promise.reject(new Error('Stopped')) }
-    // after dispose (quitting) no engine starts again, or it outlives Yogurt (#241)
+    // after dispose (quitting) no engine starts again, or it outlives GoGurt (#241)
     if (this.disposed) return { id, done: Promise.reject(new Error('The notes engine has stopped')) }
     const model = req.type === 'load', load = model || req.type === 'probe'
     const done = new Promise<T>((resolve, reject) => this.pending.set(id, { resolve: resolve as (v: unknown) => void, reject, onToken, ...(load ? { load, model } : {}) }))

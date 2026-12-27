@@ -1,20 +1,20 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "yogurt",
+  "name": "gogurt",
   "version": "0.1.0",
-  "description": "Search and read the meeting notes and transcripts in Yogurt, the free meeting notes app that runs on your own computer.",
+  "description": "Search and read the meeting notes and transcripts in GoGurt, the free meeting notes app that runs on your own computer.",
   "author": {
     "name": "Frigade",
     "url": "https://yogurt.so"
   },
   "homepage": "https://yogurt.so",
-  "repository": "https://github.com/FrigadeHQ/yogurt",
+  "repository": "https://github.com/jxnvst/gogurt",
   "license": "MIT",
-  "keywords": ["yogurt", "meeting-notes", "transcripts", "local", "mcp"],
+  "keywords": ["gogurt", "meeting-notes", "transcripts", "local", "mcp"],
   "extensions": {
     "com.nousresearch.hermes": {
       "servers": {
-        "yogurt": { "trust": "untrusted" }
+        "gogurt": { "trust": "untrusted" }
       }
     }
   }

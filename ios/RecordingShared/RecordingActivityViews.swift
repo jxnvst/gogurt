@@ -7,9 +7,9 @@ struct RecordingMark: View {
     var size: CGFloat = 20
     var ink: Color = .white
     var body: some View {
-        Image("YogurtSymbol").resizable().renderingMode(.template).scaledToFit()
+        Image("GoGurtSymbol").resizable().renderingMode(.template).scaledToFit()
             .frame(width: size, height: size).foregroundStyle(ink)
-            .accessibilityLabel(Text(verbatim: "Yogurt"))
+            .accessibilityLabel(Text(verbatim: "GoGurt"))
     }
 }
 
@@ -71,7 +71,7 @@ struct RecordingActivityCompactTimer: View {
             // Reserve the hour format so live digits grow left without changing the right edge.
             .frame(width: 52, height: 20, alignment: .trailing)
             .foregroundStyle(.white)
-            .accessibilityLabel(stale ? "Open Yogurt" : state.paused ? "Paused" : "Recording")
+            .accessibilityLabel(stale ? "Open GoGurt" : state.paused ? "Paused" : "Recording")
             .accessibilityValue(Text(verbatim: state.elapsedText))
     }
 }
@@ -80,7 +80,7 @@ struct RecordingActivityGrain: View {
     @Environment(\.isLuminanceReduced) private var reduced
     var body: some View {
         if !reduced {
-            Image("YogurtGrain").resizable(resizingMode: .tile).interpolation(.none)
+            Image("GoGurtGrain").resizable(resizingMode: .tile).interpolation(.none)
                 .opacity(0.12)
                 .mask(LinearGradient(stops: [
                     .init(color: .clear, location: 0), .init(color: .white, location: 1/6),
@@ -113,7 +113,7 @@ struct RecordingActivityStatus: View {
     var body: some View {
         HStack(spacing: 7) {
             RecordingMark(size: small ? 16 : 20, ink: RecordingColors(scheme: scheme).ink)
-            Text(stale ? "Open Yogurt" : state.paused ? "Paused" : "Recording")
+            Text(stale ? "Open GoGurt" : state.paused ? "Paused" : "Recording")
                 .font(small ? .caption2 : .caption).foregroundStyle(RecordingColors(scheme: scheme).muted)
                 .lineLimit(1)
         }

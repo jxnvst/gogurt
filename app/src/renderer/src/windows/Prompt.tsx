@@ -10,11 +10,11 @@ export function Prompt() {
   const [view, setView] = useState<PromptView | null>(null)
   useEffect(() => {
     let changed = false
-    const off = window.yogurt.prompt.onState(next => { changed = true; setView(next) })
-    void window.yogurt.prompt.state().then(initial => { if (!changed) setView(initial) })
+    const off = window.gogurt.prompt.onState(next => { changed = true; setView(next) })
+    void window.gogurt.prompt.state().then(initial => { if (!changed) setView(initial) })
     return () => { changed = true; off() }
   }, [])
-  return view ? <PromptCard view={view} onAction={action => window.yogurt.prompt.act(action)} /> : <div className="h-full bg-bg" />
+  return view ? <PromptCard view={view} onAction={action => window.gogurt.prompt.act(action)} /> : <div className="h-full bg-bg" />
 }
 
 /** "in 3m" before the start, "Now" for the first three minutes, then "3m ago" until the reminder closes. */

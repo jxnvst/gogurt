@@ -13,8 +13,8 @@ let dir: string, store: Store
 const changed = vi.fn()
 beforeEach(() => {
   handlers.clear(); changed.mockReset()
-  dir = mkdtempSync(join(tmpdir(), 'yogurt-folders-ipc-'))
-  store = openStore(join(dir, 'yogurt.db'))
+  dir = mkdtempSync(join(tmpdir(), 'gogurt-folders-ipc-'))
+  store = openStore(join(dir, 'gogurt.db'))
   hookFolders({ store, changed })
 })
 afterEach(() => { store.close(); rmSync(dir, { recursive: true, force: true }) })

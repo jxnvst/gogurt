@@ -19,8 +19,8 @@ export function useWidgetLayout() {
   const [layout, setLayout] = useState<WidgetLayout | null>(null)
   useEffect(() => {
     let initial = true
-    const off = window.yogurt.widget.onLayout(next => { initial = false; setLayout(next) })
-    void window.yogurt.widget.layout().then(next => { if (initial) setLayout(next) })
+    const off = window.gogurt.widget.onLayout(next => { initial = false; setLayout(next) })
+    void window.gogurt.widget.layout().then(next => { if (initial) setLayout(next) })
     return () => { initial = false; off() }
   }, [])
   return layout
@@ -44,12 +44,12 @@ export function useWidgetMorph(card: React.RefObject<HTMLDivElement | null>, lay
     surface.current = layout.notch
       ? { x, y, width, height, radius: parseFloat(style.borderBottomLeftRadius), notch: true }
       : { x, y, width, height, radius: parseFloat(style.borderTopLeftRadius) }
-    window.yogurt.widget.surface(surface.current)
+    window.gogurt.widget.surface(surface.current)
   }
 
   useEffect(() => {
-    const offPointer = window.yogurt.widget.onPointer(p => { pointer.current = p; wake.current() })
-    const offReset = window.yogurt.widget.onReset(() => {
+    const offPointer = window.gogurt.widget.onPointer(p => { pointer.current = p; wake.current() })
+    const offReset = window.gogurt.widget.onReset(() => {
       keyboardFocus.current = false
       intent.open = false; intent.over = false; intent.pressed = false; intent.due = null
       setOpen(false); wake.current()
@@ -96,7 +96,7 @@ export function useWidgetMorph(card: React.RefObject<HTMLDivElement | null>, lay
       if (!open) {
         row.fitted(measured)
         collapsedWidth.current = box.width
-        if (!intent.pressed && box.width !== layout.pill.width) window.yogurt.widget.size(box.width, 42)
+        if (!intent.pressed && box.width !== layout.pill.width) window.gogurt.widget.size(box.width, 42)
       }
       publishSurface()
       // Flush the first fitted box before enabling transitions.
@@ -144,12 +144,12 @@ export function useWidgetMorph(card: React.RefObject<HTMLDivElement | null>, lay
       wake.current()
       if (surface.current) publishSurface()
     },
-    press: () => { intent.press(); window.yogurt.widget.pressed(true); wake.current() },
+    press: () => { intent.press(); window.gogurt.widget.pressed(true); wake.current() },
     release: (dragged: boolean) => {
       if (!intent.pressed) return
       intent.release(performance.now(), dragged)
-      window.yogurt.widget.pressed(false)
-      if (!intent.open && collapsedWidth.current) window.yogurt.widget.size(collapsedWidth.current, 42)
+      window.gogurt.widget.pressed(false)
+      if (!intent.open && collapsedWidth.current) window.gogurt.widget.size(collapsedWidth.current, 42)
       wake.current()
     },
   }
